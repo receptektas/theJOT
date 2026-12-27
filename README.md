@@ -15,13 +15,13 @@ Search your notes to jump back to the exact page of a saved PDF, even offline. N
 
 [![Download the 90-second demo of theJOT! highlighting web pages and PDFs](docs/media/cover.png)](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4)
 
-[90-second demo](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Transcript](docs/transcript.md) · [Try the sample documents](docs/examples.md)
+[90-second demo](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Transcript](docs/transcript.md) · [Try it on this page](#try-it-right-here) · [Sample documents](docs/examples.md)
 
 ## Learn vocabulary while you browse
 
 You’re reading Mark Twain’s *Luck* on VOA Learning English. You know **find** and **out**, but what do they mean together? Drag across **find out**, type *öğrenmek* and press **Enter**. Keep reading.
 
-Later, you open a NASA article about the age of the Sun. The phrase **find out** is already highlighted. Hover and there’s *öğrenmek*. On GOV.UK, the capital F in **Find out** still matches. Three websites, one card.
+Later, you open a NASA article about the age of the Sun. The phrase **find out** is already highlighted. Hover and there’s *öğrenmek*. Even **Find out** with a capital F on GOV.UK brings back the same note. Three websites, one card.
 
 ![The same yellow phrase with the Turkish note öğrenmek on VOA Learning English, NASA Space Place and GOV.UK](docs/media/three-sites.png)
 
@@ -31,7 +31,7 @@ You decide what to write. A translation works, but so does a sentence you want t
 
 ### Try it right here
 
-If theJOT! has access to GitHub and web highlights are **Enabled**, drag across the three bold words below.
+With theJOT! installed and allowed on GitHub, set web highlights to **Enabled**. Drag across the three bold words below.
 
 > The waiter smiled and said, “Dessert is **on the house**.”
 
@@ -64,6 +64,8 @@ Search **Cards** for **carrier**. Click the source on the matching card and the 
   <img src="docs/media/find-the-figure.gif" alt="Searching 240 sample cards for carrier returns one note. Clicking its source reopens page 3 of the saved PDF with 18% of orders highlighted.">
 </picture>
 
+[Replay the search in 10 seconds](docs/media/find-the-figure.gif) · [Try it with the sample report](docs/examples.md#find-a-statistic-using-a-word-from-your-note)
+
 **Sharing the report?** Use the PDF pen, text or highlighter tools and choose **Download with edits**. Your colleague gets the markup. Your personal card notes stay in your library.
 
 Pin reports you use every week in **Documents**. Once the reader confirms a saved copy, you can reopen it offline.
@@ -78,13 +80,13 @@ The card has no website attached. Later, when you come across **follow up** in a
 
 ## From four cards to a semester of reading
 
-In September you saved four cards. By December you have 240. You still want to see just the questions you marked for tomorrow’s class.
+Your first four cards fit in one row. A semester later, you have 240. How do you pull out just the questions you marked for tomorrow’s class?
 
 Choose red and sort by **Newest first**. For language practice, switch to yellow and sort **A–Z**. Or choose **Group** to see all four colors together. You decide what each color means.
 
 ![The dark theme with a library of 240 example cards from language study, reading and meetings](docs/media/review-cards.png)
 
-**Search by what you remember.** Try a word from a note, a document title or a website. Use **Duplicates** to spot a phrase you saved twice. If the two examples teach you different things, keep them both. You can select several cards to recolor them together.
+Search by a word from a note, a document title or a website. **Duplicates** helps you spot phrases you saved twice. If the two examples teach you different things, keep both. You can select several cards to recolor them together.
 
 ## Five more ways to use theJOT!
 
