@@ -13,9 +13,11 @@ Search your notes to jump back to the exact page of a saved PDF, even offline. N
 
 **[Download for Chrome & Brave](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT-1.10.1-chromium.zip)** · [Installation guide](docs/install.md) · [Safari for macOS (experimental)](docs/safari.md)
 
-[![Download the 90-second demo of theJOT! highlighting web pages and PDFs](docs/media/cover.png)](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4)
+## Watch the demo
 
-[90-second demo](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Transcript](docs/transcript.md) · [Try it on this page](#try-it-right-here) · [Sample documents](docs/examples.md)
+https://github.com/user-attachments/assets/43374b55-ea48-4512-9563-5230c93b878d
+
+[Download MP4 · 90 seconds](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Transcript](docs/transcript.md) · [Try it on this page](#try-it-right-here) · [Sample documents](docs/examples.md)
 
 ## Learn vocabulary while you browse
 
@@ -35,7 +37,11 @@ With theJOT! installed and allowed on GitHub, set web highlights to **Enabled**.
 
 > The waiter smiled and said, “Dessert is **on the house**.”
 
-Type *The restaurant pays for it* and press **Enter**. Open [the next passage](docs/examples.md#the-next-morning) in a new tab. Hover over the familiar phrase to see your note in a different sentence.
+Type *No charge* and press **Enter**.
+
+![The selection toolbar below “on the house” with the note “No charge” and yellow selected from the four colors](docs/media/note-in-context.png)
+
+Open [the next passage](docs/examples.md#the-next-morning) in a new tab. Hover over the familiar phrase to see your note in a different sentence.
 
 ## Turn PDF lecture notes into study questions
 
@@ -69,6 +75,8 @@ Search **Cards** for **carrier**. Click the source on the matching card and the 
 **Sharing the report?** Use the PDF pen, text or highlighter tools and choose **Download with edits**. Your colleague gets the markup. Your personal card notes stay in your library.
 
 Pin reports you use every week in **Documents**. Once the reader confirms a saved copy, you can reopen it offline.
+
+![Documents with the quarterly report pinned above the study notes, each with one saved card](docs/media/pinned-reports.png)
 
 ## Save a phrase you heard in a meeting
 

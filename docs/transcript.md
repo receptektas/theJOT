@@ -1,6 +1,6 @@
 # Web highlights and PDF notes
 
-[Download the silent demo · 90 seconds](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Try the four examples](examples.md)
+[Watch the 90-second demo](../README.md#watch-the-demo) · [Try the four examples](examples.md)
 
 ## Learn a phrase once
 

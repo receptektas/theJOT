@@ -1,6 +1,6 @@
 # Try theJOT! as you read
 
-[Install the extension](install.md) · [Download the 90-second demo](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Transcript and credits](transcript.md)
+[Install the extension](install.md) · [Watch the 90-second demo](../README.md#watch-the-demo) · [Transcript and credits](transcript.md)
 
 ## The next morning
 
