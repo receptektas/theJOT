@@ -7,7 +7,7 @@
 
 # Highlights that find you again
 
-**theJOT!** is a web and PDF highlighter for Chrome and Brave. Save a phrase on one site and theJOT! automatically highlights it on other sites you allow. Hover to read your note.
+**theJOT!** is a web and PDF highlighter for Chrome and Brave. Save a phrase once. It’s highlighted automatically on other sites you allow. Hover to read your note.
 
 Search your notes and jump back to the original passage, even in a saved PDF. No account or subscription required.
 
@@ -29,7 +29,7 @@ You’ve forgotten the figure, but you remember writing *Ask the carrier about J
 
 ![The original table on page 3 with the June figure highlighted in red and the meeting note visible](docs/media/delays.png)
 
-## Give each color a job
+## Organize your cards by color
 
 Web highlights, PDF notes and manual entries sit side by side as cards. Pick your own color scheme, then filter by color to review one group at a time.
 

@@ -26,7 +26,7 @@ Download the [psychology handout](demo/study-notes.pdf). In the library, choose 
 2. Close the search bar. Select **18% of orders**, type *Ask the carrier about June delays.* and click red.
 3. Wait for the saved-copy indicator. In **Cards**, search for **carrier**. Click the source on the result to return to the figure, even offline.
 
-![A search for “carrier” finds a card whose highlighted text is “18% of orders”](media/carrier.png)
+<img src="media/carrier.png" width="670" alt="A search for carrier finds the 18% of orders card and the link to page 3">
 
 ## Add a phrase you heard
 
