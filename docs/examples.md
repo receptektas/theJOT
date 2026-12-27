@@ -1,6 +1,12 @@
-# Four cards to try in theJOT!
+# Try theJOT! as you read
 
 [Install the extension](install.md) · [Download the 90-second demo](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Transcript and credits](transcript.md)
+
+## The next morning
+
+> The café was still quiet when Lina arrived. “We baked too many croissants,” the owner said. “Your first one is **on the house**.”
+
+If you saved the phrase in the [README](../README.md#try-it-right-here), hover over the bold text. Your note should appear. Open **Cards** to find the original sentence’s source. If the highlight is missing, reload this page and check [web settings](guide.md#where-highlights-appear).
 
 ## One phrase across three sites
 

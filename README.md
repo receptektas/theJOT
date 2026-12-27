@@ -7,45 +7,132 @@
 
 # Highlights that find you again
 
-**theJOT!** is a web and PDF highlighter for Chrome and Brave. Save a phrase once. It’s highlighted automatically on other sites you allow. Hover to read your note.
+**theJOT! is a web and PDF highlighter for Chrome and Brave.** Save a phrase on one website and see it highlighted automatically on other sites you allow. Hover to read the note you wrote.
 
-Search your notes and jump back to the original passage, even in a saved PDF. No account or subscription required.
+Search your notes to jump back to the exact page of a saved PDF, even offline. No account or subscription required.
 
-**[Download for Chrome & Brave](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT-1.10.1-chromium.zip)** · [Manual install](docs/install.md) · [Safari for macOS (experimental)](docs/safari.md)
+**[Download for Chrome & Brave](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT-1.10.1-chromium.zip)** · [Installation guide](docs/install.md) · [Safari for macOS (experimental)](docs/safari.md)
 
-[![Download the 90-second demo of web highlighting, PDF annotation and note search](docs/media/cover.png)](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4)
+[![Download the 90-second demo of theJOT! highlighting web pages and PDFs](docs/media/cover.png)](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4)
 
-[90-second demo](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Transcript](docs/transcript.md) · [Try it yourself](docs/examples.md)
+[90-second demo](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Transcript](docs/transcript.md) · [Try the sample documents](docs/examples.md)
 
-## Learn vocabulary as you browse
+## Learn vocabulary while you browse
 
-Select **find out** in a short story on VOA Learning English, type *öğrenmek* and press **Enter**. That same note now follows you to a NASA article and a GOV.UK guide. [Three websites, one card.](docs/examples.md#one-phrase-across-three-sites)
+You’re reading Mark Twain’s *Luck* on VOA Learning English. You know **find** and **out**, but what do they mean together? Drag across **find out**, type *öğrenmek* and press **Enter**. Keep reading.
 
-What if the meaning changes? Save **interest** as *merak* in “an interest in science” and *faiz* in “interest on a loan.” Choose **Source pages only** to keep each meaning in context.
+Later, you open a NASA article about the age of the Sun. The phrase **find out** is already highlighted. Hover and there’s *öğrenmek*. On GOV.UK, the capital F in **Find out** still matches. Three websites, one card.
 
-## Find the exact PDF page from a note
+![The same yellow phrase with the Turkish note öğrenmek on VOA Learning English, NASA Space Place and GOV.UK](docs/media/three-sites.png)
 
-You’ve forgotten the figure, but you remember writing *Ask the carrier about June delays.* Search for **carrier** and click the source. The [quarterly report](docs/demo/quarterly-report.pdf) opens on page 3, with **18% of orders** still highlighted. Saved PDFs reopen offline, too. In Brave, start with **Open PDF** in the library.
+You decide what to write. A translation works, but so does a sentence you want to use in conversation or a question for your teacher.
 
-![The original table on page 3 with the June figure highlighted in red and the meeting note visible](docs/media/delays.png)
+**What if a word has two meanings?** Switch to **Source pages only**. Save **interest** as *merak* in “an interest in science” and *faiz* in “interest on a loan.” Each meaning stays with the sentence you marked.
 
-## Organize your cards by color
+### Try it right here
 
-Web highlights, PDF notes and manual entries sit side by side as cards. Pick your own color scheme, then filter by color to review one group at a time.
+If theJOT! has access to GitHub and web highlights are **Enabled**, drag across the three bold words below.
 
-![Four cards side by side, each showing a phrase, a note and its source](docs/media/one-library.png)
+> The waiter smiled and said, “Dessert is **on the house**.”
 
-| Example group | What to save |
+Type *The restaurant pays for it* and press **Enter**. Open [the next passage](docs/examples.md#the-next-morning) in a new tab. Hover over the familiar phrase to see your note in a different sentence.
+
+## Turn PDF lecture notes into study questions
+
+Your psychology exam is on Friday. You’ve highlighted half the chapter. Which parts can you explain with the book closed?
+
+1. Download the [sample lecture notes](docs/demo/study-notes.pdf) and choose **Open PDF** in the library.
+2. On page 2, highlight **active recall** in blue. Add *Quiz myself before rereading.*
+3. As you study, mark anything you can’t explain in red. Try a note like *How is this different from recognizing the answer?*
+
+![A psychology handout in the PDF reader with active recall highlighted in blue and a study prompt above it](docs/media/study-reader.png)
+
+The night before the exam, filter your cards by red. Pick a question, answer it out loud, then click its source to check the original page. Change the color when you’re ready to move on.
+
+**Working from a scan?** The PDF reader runs English and Turkish text recognition (OCR) on your device. You can select recognized words on image-only pages. Check names and figures against the scan.
+
+## Find a number in a report without remembering it
+
+The meeting starts in five minutes. Someone asks what share of June orders arrived late. You remember what you wanted to ask the carrier, but the percentage has slipped your mind.
+
+In the [quarterly report](docs/demo/quarterly-report.pdf), you highlighted **18% of orders** and wrote *Ask the carrier about June delays.*
+
+Search **Cards** for **carrier**. Click the source on the matching card and the report opens on page 3, with the percentage highlighted above the chart. A word from your own note was enough.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/delays.png">
+  <img src="docs/media/find-the-figure.gif" alt="Searching 240 sample cards for carrier returns one note. Clicking its source reopens page 3 of the saved PDF with 18% of orders highlighted.">
+</picture>
+
+**Sharing the report?** Use the PDF pen, text or highlighter tools and choose **Download with edits**. Your colleague gets the markup. Your personal card notes stay in your library.
+
+Pin reports you use every week in **Documents**. Once the reader confirms a saved copy, you can reopen it offline.
+
+## Save a phrase you heard in a meeting
+
+A colleague says, “I’ll **follow up** with the supplier.” There’s nothing on screen to select. Open the toolbar menu, choose **Add card** and enter **follow up** with the note *takibini yapmak*.
+
+The card has no website attached. Later, when you come across **follow up** in an article, theJOT! can still highlight the phrase and show your meaning.
+
+![The manual phrase follow up beside two PDF notes and a saved web phrase, each with its own color and source](docs/media/one-library.png)
+
+## From four cards to a semester of reading
+
+In September you saved four cards. By December you have 240. You still want to see just the questions you marked for tomorrow’s class.
+
+Choose red and sort by **Newest first**. For language practice, switch to yellow and sort **A–Z**. Or choose **Group** to see all four colors together. You decide what each color means.
+
+![The dark theme with a library of 240 example cards from language study, reading and meetings](docs/media/review-cards.png)
+
+**Search by what you remember.** Try a word from a note, a document title or a website. Use **Duplicates** to spot a phrase you saved twice. If the two examples teach you different things, keep them both. You can select several cards to recolor them together.
+
+## Five more ways to use theJOT!
+
+| Task | A note worth saving |
 | --- | --- |
-| **Yellow** · Research | Mark **net revenue** in two reports. Search for the phrase and compare the definitions in their original documents. |
-| **Blue** · Exam prep | In your [lecture notes](docs/demo/study-notes.pdf), mark **active recall** and add *Quiz myself before rereading.* |
-| **Red** · Open questions | Use on-device OCR to read a scanned paper in English or Turkish. Highlight the sample size and ask *Who was left out?* |
-| **Green** · Meetings | Heard **follow up** on a call? Add a manual card with *takibini yapmak*. The phrase will light up when you read it online. |
+| Compare research papers | Mark **self-reported** and ask *Did anyone measure this directly?* Search for the term later to compare how each study collected its data. |
+| Read API documentation | Save **idempotent** with *Can I safely retry after a timeout?* The question comes back when you see the term in another service’s docs. |
+| Plan a trip | Mark **free cancellation** on two hotel pages. Add each deadline in your own time zone so you can compare them side by side. |
+| Prepare for an interview | Highlight **hands-on experience** in a job description. Add *Tell the story about rebuilding the checkout flow.* Review your examples before the call. |
+| Check financial reports | Highlight **net revenue** in two annual reports. Add *Are returns deducted here?* Open each source from the library to check its definition. |
 
-Your library stays in your browser profile and doesn’t sync across devices. [Back up cards and PDFs](docs/guide.md#back-up-and-restore) before switching profiles or uninstalling.
+## Get started
 
-[Reader’s guide](docs/guide.md) · [Privacy and permissions](docs/privacy.md) · [Releases](https://github.com/receptektas/theJOT/releases)
+| Desktop browser | Installation | PDF notes |
+| --- | --- | --- |
+| Chrome 151+ | [Chromium ZIP](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT-1.10.1-chromium.zip) | Open a PDF link or choose **Open PDF**. |
+| Brave on Chromium 151+ | Same ZIP as Chrome | Download the file and use **Open PDF** in the library. |
+| Safari on macOS | [Experimental build](docs/safari.md) | Use **Open PDF** with sample files. Installation is temporary. |
 
-## Contribute
+For Chrome and Brave, extract the ZIP into a permanent folder. Enable **Developer mode** on the browser’s extensions page and choose **Load unpacked**. Select the folder containing `manifest.json`, pin theJOT! and reload open articles.
 
-Found a phrase that matched in the wrong place? [Share a small example or send a fix](CONTRIBUTING.md). Developers can start with the [architecture](docs/architecture.md) or [build and test the extension](docs/development.md).
+[Step-by-step installation](docs/install.md) · [Releases and checksums](https://github.com/receptektas/theJOT/releases) · [Reader’s guide](docs/guide.md)
+
+<details>
+<summary><strong>Everyday controls and keyboard shortcuts</strong></summary>
+
+| To… | Do this |
+| --- | --- |
+| Save a highlight quickly | Double-click a word or drag across text, then click a color. |
+| Add a note | Start typing immediately. Press **Enter** to save or **Esc** to cancel. |
+| Just copy the selection | Press **Cmd+C** or **Ctrl+C** before typing. Selecting alone saves nothing. |
+| Edit a note | Click the highlight. An automatic match opens the original card. |
+| Take a break from highlights | Pause the current page or exclude a site in **Web settings**. |
+
+</details>
+
+## Your library stays in your browser
+
+Phrase matching runs on your device. There’s no analytics service or cloud sync. Exclude pages in **Web settings** or restrict the extension’s access in your browser.
+
+Before switching profiles or uninstalling, **back up your cards** and save your original and edited PDFs separately. The JSON backup includes notes and sources. Keep the backup private.
+
+[Permissions and privacy](docs/privacy.md) · [Backup and restore](docs/guide.md#back-up-and-restore)
+
+## Build with us
+
+theJOT! uses Manifest V3, JavaScript, CSS Custom Highlights and IndexedDB. PDF.js renders documents and Tesseract.js handles local OCR.
+
+Found a phrase that matched in the wrong place? A short, invented example helps us reproduce it. Suggestions, documentation fixes and code contributions are welcome.
+
+[Architecture](docs/architecture.md) · [Build and test](docs/development.md) · [Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
