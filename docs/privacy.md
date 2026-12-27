@@ -1,30 +1,33 @@
-# What stays in your browser
+# Privacy and permissions
 
-theJOT! has no hosted account, analytics endpoint, translation service or background sync. The extension works with a local library in the current profile. It ships the PDF engine, recognition models and fonts. Visiting an article, following a link or loading a remote PDF still contacts its origin through the browser.
+theJOT! keeps your library in the current browser profile. It has no account system, cloud sync, analytics or translation service. PDF rendering and English and Turkish OCR run on your device. Opening a website or a remote PDF still connects your browser to its source.
 
-## Why it needs page access
+## Why the extension needs access
 
-| Capability | Reason and scope |
+| Capability | What it does |
 | --- | --- |
-| HTTP and HTTPS content scripts | On eligible top-level pages, read selectable text, look for phrases in your library and show the selection tool. Matching reads page text even without a text selection when enabled. |
-| `storage` | Store local settings such as theme, language, web mode, exclusions and update signals. |
-| `unlimitedStorage` in Chromium | Allow local libraries, PDF copies and edits to grow beyond ordinary storage limits. A full disk or blocked database can still prevent saving. |
-| PDF stream handler in Chromium | Open PDF responses including embedded PDFs. A document can be stored after opening, even if you never create a card. |
-| Local WebAssembly | Decode document content and recognize text from images. Packaged workers load locally. |
+| HTTP and HTTPS page access | Reads selectable text on permitted top-level pages and displays the selection toolbar. Automatic matching scans text even before you select anything. |
+| `storage` | Keeps preferences, exclusions and change signals locally. |
+| `unlimitedStorage` in Chromium | Allows saved documents and edits to grow beyond ordinary storage quotas. Available disk space still matters. |
+| Chromium PDF handler | Opens direct and embedded PDFs. A local copy can be saved even when you add no highlights. |
+| WebAssembly | Runs packaged PDF decoders and text recognition locally. |
 
-The toolbar uses browser tab functions to find or open the library and communicate with its content script. There is no general browsing-history permission. [Inspect the manifest](../src/manifest.json). Safari has [a different installation and site-access model](safari.md).
+The toolbar uses tab functions to open the library and communicate with the active page. The extension does not request general browsing history. [Manifest](../src/manifest.json) · [Safari permissions](safari.md)
 
-## What's stored
+## What’s in your profile
 
-- A card has text, a note, a color, dates and an identifier. A web card can include a title, source URL, selected words, nearby text, occurrence details and offsets. Query strings and some app routes can contain sensitive information. Manual cards carry no web address.
-- A PDF can leave an original copy, identifiers, its title, location, form values, annotations, notes and reading position. Archived documents still occupy space. Card history also holds recent changes.
-- Settings, dynamic hostnames and exclusion rules stay in the profile. Browser profile access may expose all of this. There is no separate theJOT! password or encryption layer.
-- The web matcher receives terms, colors and identifiers. An automatic preview requests a matching note when needed. The page script and extension script run in different contexts but share the page surface. Page JavaScript can inspect the shared CSS highlight registry to infer highlighted ranges and colors, and therefore which phrases on that page matched. The registry does not expose note text or the entire library. Permit the extension only on sites you trust, especially for sensitive vocabulary. A visible highlight or note can be seen in a screen share. Treat untrusted sites accordingly.
+- **Cards** contain text, notes, colors, dates and identifiers. Web cards can include the URL, title, surrounding text and selection position. URLs may contain sensitive query parameters. Manual cards have no URL.
+- **Documents** can include original PDF bytes, file details, source, form values, annotations and reading position. Archived files still take up space.
+- **Settings and history** include excluded pages, dynamic sites and recent card changes. Deleting a card can leave copies in undo history and existing backups.
 
-## Reduce exposure
+Anyone with access to your profile may be able to read this data. theJOT! adds no separate password or encryption layer.
 
-Use site permissions to restrict browser access. Use **Source pages only**, **Pause on this page** or an exclusion for finer display control. These controls do not revoke browser permissions or erase saved data. Use a separate profile for sensitive work.
+## What a website can see
 
-[Back up cards and download important documents](guide.md) before moving an unpacked installation, switching profiles or uninstalling. Backups are readable JSON. Deleting one card does not erase copies in backups or undo history. Archiving is reversible. Permanently deleting a document also removes its linked cards and edits. Uninstalling can erase the whole local library.
+Page scripts can inspect the shared CSS highlight registry to infer which phrases matched and their colors. The registry does not expose your notes or the rest of the library. Visible notes may appear in screen shares.
 
-Never attach a real library export, private PDF or unedited browsing screenshot to a public issue. See [security reporting](../SECURITY.md).
+Restrict site access in the browser for sensitive material. [Web modes and exclusions](guide.md#where-highlights-appear) control what appears on the page. They do not revoke permissions or erase saved data.
+
+## Before you remove the extension
+
+[Back up your cards and PDFs](guide.md#back-up-and-restore). Uninstalling can erase the local library. Keep JSON backups private and use invented examples in [issue reports](../SECURITY.md).

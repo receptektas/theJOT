@@ -1,11 +1,9 @@
-# Changes
+# Changelog
 
-## 1.10.1
+## [1.10.1](https://github.com/receptektas/theJOT/releases/tag/v1.10.1) · Initial release
 
-- Reduced repeated work when many saved selections overlap with automatic text matches.
-- Narrowed web refreshes after note-only changes and local content updates.
-- Reused library ordering and duplicate information during repeated filters.
-- Added safeguards for large card operations and stale edits from another tab.
-- Reduced redundant PDF work during review. See the [engineering notes](docs/performance.md) for the measured workloads and trade-offs.
+- Highlight text on web pages and see saved phrases on other sites with your original notes.
+- Annotate PDFs, reopen saved documents offline and recognize English and Turkish text in scans.
+- Search web, PDF and manual cards together. Group by color and back up cards as JSON.
 
-This source distribution includes a Chromium build recipe and a separate experimental Safari port. [Upgrade in place](docs/install.md) to keep the existing profile and extension identity.
+Available for [Chrome and Brave](docs/install.md), with an [experimental Safari build for macOS](docs/safari.md).

@@ -1,6 +1,6 @@
 # Web highlights and PDF notes
 
-[Watch the silent demo · 1 min 30 sec](media/theJOT.mp4) · [Try the four examples](examples.md)
+[Download the silent demo · 90 seconds](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Try the four examples](examples.md)
 
 ## Learn a phrase once
 
@@ -34,13 +34,7 @@
 | 01:22 | The saved report opens on page 3, even offline. The highlighted figure and the original reminder are still there. |
 | 01:26 | Keep what you read. Stored on your device. No account needed. Chrome, Brave and experimental Safari on macOS. For PDF notes in Brave and Safari, open the file from your library. |
 
-## Recording notes
-
-Captured with theJOT! 1.10.1 in temporary Chrome for Testing profiles. The four starting cards were saved using the extension. We used 236 additional sample cards to simulate growth over time. The study handout, business figures, action items and example notes are illustrative. No personal library or private documents appear.
-
-The pointer, close-ups, comparison layout and timing were added in editing. The magnified areas come from the same browser screens. These callouts are part of the film. Both MP4s are silent.
-
-Automatic matches require web highlighting to be enabled and access to the page. PDF notes are personal cards. They do not change the original PDF. Offline reopening depends on a saved local copy. See the [guide](guide.md) and [Safari limitations](safari.md).
+The demo uses sample documents and cards. The growth to 240 cards is simulated.
 
 ## Pages shown
 

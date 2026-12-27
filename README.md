@@ -7,60 +7,45 @@
 
 # Highlights that find you again
 
-**theJOT! highlights saved phrases on other websites.** Hover to see your own words again. Search your notes to jump back to the right page of a PDF.
+**theJOT!** is a web and PDF highlighter for Chrome and Brave. Save a phrase on one site and theJOT! automatically highlights it on other sites you allow. Hover to read your note.
 
-Available for **Chrome** and **Brave**, with an [experimental build for Safari on macOS](docs/safari.md). Your library stays in your browser profile.
+Search your notes and jump back to the original passage, even in a saved PDF. No account or subscription required.
 
-**[Download for Chrome & Brave](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT-1.10.1-chromium.zip)** · [Installation guide](docs/install.md) · [All downloads](https://github.com/receptektas/theJOT/releases/tag/v1.10.1) · [Try the examples](docs/examples.md) · [Read the guide](docs/guide.md)
+**[Download for Chrome & Brave](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT-1.10.1-chromium.zip)** · [Manual install](docs/install.md) · [Safari for macOS (experimental)](docs/safari.md)
 
-[![Watch theJOT! bring a word back across three sites and reopen a highlighted PDF from a library of 240 cards](docs/media/cover.png)](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4)
+[![Download the 90-second demo of web highlighting, PDF annotation and note search](docs/media/cover.png)](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4)
 
-[Download the silent demo · 90 seconds](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Read the transcript](docs/transcript.md)
+[90-second demo](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT.mp4) · [Transcript](docs/transcript.md) · [Try it yourself](docs/examples.md)
 
-## One phrase, three websites
+## Learn vocabulary as you browse
 
-While reading Mark Twain’s *Luck* on VOA Learning English, you save **find out** with the Turkish meaning *öğrenmek*. Later, the same phrase is already yellow on NASA Space Place and GOV.UK. Hover to read your note. All three sites point to one card.
+Select **find out** in a short story on VOA Learning English, type *öğrenmek* and press **Enter**. That same note now follows you to a NASA article and a GOV.UK guide. [Three websites, one card.](docs/examples.md#one-phrase-across-three-sites)
 
-## Get back to the exact PDF page
+What if the meaning changes? Save **interest** as *merak* in “an interest in science” and *faiz* in “interest on a loan.” Choose **Source pages only** to keep each meaning in context.
 
-Choose **Open PDF** in your library. In the [psychology lecture notes](docs/demo/study-notes.pdf), select **active recall** on page 2 and add *Quiz myself before rereading.* Your note stays on a personal card, separate from the PDF.
+## Find the exact PDF page from a note
 
-![The PDF reader showing the second page of the psychology notes with active recall highlighted](docs/media/study-reader.png)
+You’ve forgotten the figure, but you remember writing *Ask the carrier about June delays.* Search for **carrier** and click the source. The [quarterly report](docs/demo/quarterly-report.pdf) opens on page 3, with **18% of orders** still highlighted. Saved PDFs reopen offline, too. In Brave, start with **Open PDF** in the library.
 
-In the [quarterly report](docs/demo/quarterly-report.pdf), highlight **18% of orders** on page 3. Write *Ask the carrier about June delays.* Days later, all you remember is **carrier**. Search for it in **Cards** and click the source to reopen the passage.
+![The original table on page 3 with the June figure highlighted in red and the meeting note visible](docs/media/delays.png)
 
-Open saved PDFs offline from **Documents**. Wait for the saved-copy indicator before closing a new document. For scanned pages, English and Turkish text recognition runs on your device.
+## Give each color a job
 
-## Review everything together
+Web highlights, PDF notes and manual entries sit side by side as cards. Pick your own color scheme, then filter by color to review one group at a time.
 
-Heard **follow up** in a meeting? Choose **Add card** and type *takibini yapmak*. Manual cards sit beside your web and PDF highlights. Search across all three sources, group by color, sort by word or date, and check for duplicates.
+![Four cards side by side, each showing a phrase, a note and its source](docs/media/one-library.png)
 
-![The card library with web highlights, PDF notes and a manual vocabulary card](docs/media/review-cards.png)
-
-The demo uses Chrome for Testing. We saved four cards in the extension, added 236 sample cards and simulated the dates to show how a library grows.
-
-## Start reading
-
-[Version 1.10.1](https://github.com/receptektas/theJOT/releases/tag/v1.10.1) is a manual desktop release. Verify your download with [SHA256SUMS](https://github.com/receptektas/theJOT/releases/download/v1.10.1/SHA256SUMS). Extract the ZIP once, then use **Load unpacked** in your browser’s extensions page. If you have the source tree, [build the extension](docs/development.md) first.
-
-| Browser | What to use |
+| Example group | What to save |
 | --- | --- |
-| Chrome 151+ | [Installation guide](docs/install.md) |
-| Brave on Chromium 151+ | [Chromium ZIP](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT-1.10.1-chromium.zip) · For PDF notes, use **Library → Open PDF** |
-| Safari on macOS | [Development ZIP](https://github.com/receptektas/theJOT/releases/download/v1.10.1/theJOT-1.10.1-safari-development.zip) · [Experimental port and its limits](docs/safari.md) |
+| **Yellow** · Research | Mark **net revenue** in two reports. Search for the phrase and compare the definitions in their original documents. |
+| **Blue** · Exam prep | In your [lecture notes](docs/demo/study-notes.pdf), mark **active recall** and add *Quiz myself before rereading.* |
+| **Red** · Open questions | Use on-device OCR to read a scanned paper in English or Turkish. Highlight the sample size and ask *Who was left out?* |
+| **Green** · Meetings | Heard **follow up** on a call? Add a manual card with *takibini yapmak*. The phrase will light up when you read it online. |
 
-Double-click a word or drag over a phrase. Choose a color to save immediately, or type a note and press **Enter**. **Esc** cancels. If you prefer to see highlights only where you left them, choose **Source pages only**.
+Your library stays in your browser profile and doesn’t sync across devices. [Back up cards and PDFs](docs/guide.md#back-up-and-restore) before switching profiles or uninstalling.
 
-## Your notes stay in this browser profile
+[Reader’s guide](docs/guide.md) · [Privacy and permissions](docs/privacy.md) · [Releases](https://github.com/receptektas/theJOT/releases)
 
-There’s no account or sync service. The extension needs access to ordinary web pages to find saved phrases. You can pause it on a page or exclude a site. **Back up cards before removing the extension.** Download important PDFs and their edits separately. [Storage, permissions and privacy](docs/privacy.md)
+## Contribute
 
-## Under the hood
-
-The extension uses JavaScript, Manifest V3, CSS Custom Highlights and IndexedDB. A word trie finds multi-word phrases. Saved selections use surrounding text to recover their place after a page changes. PDF.js and Tesseract.js ship in the package.
-
-[Architecture and algorithms](docs/architecture.md) · [Performance measurements](docs/performance.md) · [Build and test](docs/development.md) · [Release changes](CHANGELOG.md)
-
-## Help improve a reading session
-
-Found a sentence where the wrong words light up? A tiny made-up example is often enough to reproduce it. Suggestions, fixes and clearer instructions are welcome. [How to contribute](CONTRIBUTING.md)
+Found a phrase that matched in the wrong place? [Share a small example or send a fix](CONTRIBUTING.md). Developers can start with the [architecture](docs/architecture.md) or [build and test the extension](docs/development.md).
