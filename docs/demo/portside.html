@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A change of tide · Portside</title>
+<style>
+@page{size:960px 600px;margin:0}
+*{box-sizing:border-box}body{margin:0;color:#112937;background:#fff9f2;padding:0 6%;font:18px Georgia,serif}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{height:78px;border-bottom:1px solid #163b412b}
+strong{font:italic bold 31px Georgia;letter-spacing:-1.3px}
+small,footer{font:600 11px Arial,sans-serif;letter-spacing:2px;color:#bf4829}
+main{display:grid;grid-template-columns:41% 1fr;gap:6%;align-items:center;margin:36px 0}
+svg{width:100%;height:auto;display:block;order:-1}
+h1{font:500 clamp(35px,4.6vw,69px)/1.07 Georgia,serif;letter-spacing:-.05em;margin:.32em 0 .56em}
+p{font:400 clamp(20px,2.28vw,36px)/1.48 Georgia;margin:0 0 .7em}
+p span{display:block;margin-top:30px}p+p{font:400 clamp(16px,1.78vw,26px)/1.51 Georgia;color:#426069;margin:0}
+footer{border-top:1px solid #163b412b;padding:21px 0}
+@media print{[filter]{display:none}}@media(max-width:720px){main{display:flex;flex-direction:column;gap:26px}svg{order:2}small,footer{font-size:10px;letter-spacing:1px}}
+</style>
+<header><strong>Portside</strong><small>PASSAGE NOTES</small></header>
+<main><article><small>THE LOGBOOK     /     DAY  03</small><h1>A change of tide</h1>
+<p>At sunrise we set off with the tide. <span>By noon, the coast is gone.</span></p><p>I mark our position on the chart. A line of seabirds cuts across the bow, sailing faster than we can. They lead us out to sea.</p></article>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="540" viewBox="0 0 480 540">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffaf7d"/><stop offset="1" stop-color="#fff5cf"/></linearGradient>
+ <pattern id="waves" width="82" height="15" patternUnits="userSpaceOnUse"><path d="M12 1h49M47 9h26" stroke="#ffffd0" opacity=".27"/></pattern>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+ <path fill="url(#sky)" d="M0 0h480v540H0z"/>
+ <circle fill="#fff3b0" cx="153" cy="152" r="87"/>
+ <path fill="#fdf7df" opacity=".75" d="M0 125h100l76 6H0M342 184h138v-13l-84 5M90 75h120l-34 -5h-54M38 213h191l-105 -8H49"/>
+ <path fill="#195366" d="M0 272h480v268H0z"/><path fill="url(#waves)" d="M0 272h480v268H0z"/>
+ <path fill="#195366" opacity=".5" d="M0 273v-76l65 27 66 24 21 15 147 10m1 0 78 -16 27 -27 75 -21v64"/>
+ <path fill="#f8d08e" d="M0 260l88 22 25 67 -113 24M480 243l-71 31 -22 78 -95 47 -31 55 219 -15"/>
+ <path fill="#102e3c" d="M0 258l60 40 17 50 59 15 -136 19M480 256l-44 37 8 44 -111 63 -48 50 195 18M0 540v-46l47 -27 106 30 51 -7 20 18 142 -51 114 -23v106"/>
+ <path d="M234 366l24 -151 7 148zM269 237l41 121 -41 5z" fill="#fffbeb"/><path d="M220 372l104 -6 -16 18 -67 4Z" fill="#ea6245"/>
+ <path d="M32 434q133 -38 192 -22m-127 -6 34 -7m105 30 45 -10" stroke="#fff1dc" stroke-width="4" fill="none"/>
+ <path d="M0 0h480v540H0z" opacity=".105" filter="url(#grain)"/>
+ </svg></main>
+<footer><span>AT SEA</span><span>01 &nbsp; / &nbsp; 01</span></footer>
+</html>

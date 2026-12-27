@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kütüphanem · theJOT!</title>
+    <link rel="icon" sizes="16x16" href="icons/16.png" />
+    <link rel="icon" sizes="32x32" href="icons/32.png" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="library.css" />
+    <script defer src="i18n.js"></script>
+    <script defer src="common.js"></script>
+    <script defer src="store.js"></script>
+    <script defer src="library.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <button
+          type="button"
+          class="brand"
+          id="brand"
+          aria-label="Kütüphaneye dön"
+          title="Kütüphaneye dön"
+        >
+          <img class="day" src="icons/logo-light.svg" alt="theJOT!" />
+          <img class="night" src="icons/logo-dark.svg" alt="theJOT!" />
+          <img class="mini" src="icons/brand.svg" alt="theJOT!" />
+        </button>
+        <nav class="pages" aria-label="Kütüphane bölümleri">
+          <button class="button" data-icon="library" id="cardsTab" aria-pressed="true">
+            Kartlar
+          </button>
+          <button class="button" data-icon="folder" id="docsTab" aria-pressed="false">
+            Dokümanlar
+          </button>
+        </nav>
+        <nav aria-label="Araçlar">
+          <a
+            class="button"
+            id="quickPDF"
+            href="pdf.html"
+            data-icon="file"
+            aria-label="PDF aç"
+            title="PDF aç"
+            ><span>PDF aç</span></a
+          >
+          <i></i>
+          <button
+            class="button"
+            id="sites"
+            data-icon="globe"
+            title="Web ayarları"
+            aria-label="Web ayarları"
+          >
+            <span>Web ayarları</span>
+          </button>
+          <button
+            class="plain"
+            id="backup"
+            data-icon="backup"
+            title="Kart yedekleme"
+            aria-label="Kart yedekleme"
+          ></button>
+          <label class="language" title="Dili değiştir"
+            ><span id="langCode" aria-hidden="true">EN</span><span data-icon="down"></span>
+            <select id="language" aria-label="Dil">
+              <option value="en" lang="en">English</option>
+              <option value="tr" lang="tr">Türkçe</option>
+            </select></label
+          ><button class="plain" id="theme" title="Tema"></button>
+          <button
+            class="plain"
+            id="help"
+            data-icon="help"
+            title="Nasıl kullanılır?"
+            aria-label="Nasıl kullanılır?"
+          ></button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="cards">
+      <h1 class="sr">Kütüphanem</h1>
+      <div class="toolbar">
+        <label class="search" data-icon="search"
+          ><input
+            id="search"
+            type="search"
+            aria-label="Kelime, not veya kaynak ara"
+            placeholder="Kartlarda ara"
+            title="Kelime, not veya kaynak ara"
+            autocomplete="off"
+          /><kbd aria-hidden="true">/</kbd></label
+        >
+
+        <div class="views">
+          <label class="order" data-icon="sort"
+            ><select id="sort" aria-label="Sıralama">
+              <option value="new">Yeniden eskiye</option>
+              <option value="old">Eskiden yeniye</option>
+              <option value="az">A – Z</option>
+              <option value="za">Z – A</option></select
+            ><span data-icon="down"></span
+          ></label>
+          <button
+            id="group"
+            aria-pressed="false"
+            data-icon="group"
+            title="Renge göre grupla"
+            aria-label="Renge göre grupla"
+          >
+            <span>Grupla</span>
+          </button>
+        </div>
+        <div class="history">
+          <button
+            class="plain"
+            id="undo"
+            data-icon="undo"
+            aria-label="Geri al"
+            title="Geri al"
+            disabled
+          >
+            <span>Geri al</span></button
+          ><button
+            class="plain"
+            id="redo"
+            data-icon="redo"
+            aria-label="Yinele"
+            title="Yinele"
+            disabled
+          >
+            <span>Yinele</span>
+          </button>
+        </div>
+
+        <button class="primary" id="add" aria-label="Kart ekle" data-icon="plus">Kart ekle</button>
+      </div>
+      <div class="controls">
+        <div id="filters" role="group" aria-label="Renk filtresi"></div>
+        <details id="repeats">
+          <summary title="Tekrarlar">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="8" y="8" width="13" height="13" rx="3" />
+              <path d="M15 5V4a1 1 0 0 0-1-1H6a3 3 0 0 0-3 3v8a1 1 0 0 0 1 1h1" /></svg
+            ><span id="repeatLabel">Tekrarlar</span><span data-icon="down"></span>
+          </summary>
+          <div id="repeatMenu" role="group" aria-label="Tekrarlar"></div>
+        </details>
+
+        <div class="summary">
+          <span id="count" role="status"></span>
+          <button
+            id="clearFilters"
+            data-icon="close"
+            hidden
+            title="Aramayı ve filtreleri temizle"
+            aria-label="Aramayı ve filtreleri temizle"
+          ></button>
+        </div>
+        <div class="selection">
+          <button id="foldAll" hidden class="plain"></button>
+          <button id="selectAll" role="checkbox" aria-checked="false">
+            <span class="box" data-icon="check"></span><span id="selectText">Tümünü seç</span>
+          </button>
+        </div>
+        <div id="picked" role="region" aria-label="Seçilen kartlar" hidden>
+          <div><strong role="status" id="selectedCount"></strong><small id="linked"></small></div>
+          <span class="colorLabel">Renk değiştir</span>
+          <div id="bulkColors" role="group" aria-label="Seçilen kartlara renk ver"></div>
+          <button
+            id="bulkDelete"
+            class="button destructive"
+            data-icon="trash"
+            title="Seçilen kartları sil"
+          >
+            Sil
+          </button>
+          <button
+            id="unselect"
+            class="plain"
+            title="Seçimi temizle"
+            aria-label="Seçimi temizle"
+            data-icon="close"
+          ></button>
+        </div>
+      </div>
+      <div id="results" aria-live="off"></div>
+      <section id="empty" hidden>
+        <svg aria-hidden="true" width="172" height="108" viewBox="0 0 172 108" fill="none">
+          <g stroke="var(--border)" fill="var(--panel)">
+            <g transform="rotate(-11 80 54)">
+              <rect x="18" y="14" width="109" height="72" rx="9" />
+              <path d="M19 26v46" stroke="#00A4FC" stroke-width="4" stroke-linecap="round" />
+            </g>
+            <g transform="rotate(10 90 54)">
+              <rect x="47" y="14" width="108" height="72" rx="9" />
+              <path d="M155 24v52" stroke="#5DDC60" stroke-width="4" stroke-linecap="round" />
+            </g>
+            <rect x="31" y="29" width="110" height="73" rx="9" />
+          </g>
+          <path d="M31 39v52" stroke="#FF5A60" stroke-width="4" stroke-linecap="round" />
+          <path d="m48 49 53-2-3 7-53 2Z" fill="var(--marker)" />
+          <path d="M48 47h46" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          <path
+            d="M48 67h76M48 77h53"
+            stroke="var(--muted)"
+            opacity=".45"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+        </svg>
+        <h2>İlk kartınızı ekleyin</h2>
+        <p>
+          Yukarıdaki “Kart ekle” ile bir ifade yazın veya web sayfasında ya da PDF’de metin seçip
+          bir renge tıklayın.
+        </p>
+        <a class="primary button" href="pdf.html" rel="noopener" data-icon="folder">PDF aç</a>
+      </section>
+      <section id="noResults" hidden>
+        <h2>Eşleşen kayıt yok</h2>
+        <p>Aramayı veya filtreleri değiştirebilirsiniz.</p>
+        <button id="reset" class="primary">Filtreleri temizle</button>
+      </section>
+    </main>
+    <main class="wrap" id="documents" hidden>
+      <div class="heading">
+        <div class="title">
+          <h1>Dokümanlar</h1>
+          <span id="docCount"></span>
+        </div>
+        <div class="tools">
+          <label class="search" data-icon="search"
+            ><input
+              id="docQuery"
+              type="search"
+              placeholder="Dokümanlarda ara"
+              aria-label="Dokümanlarda ara"
+          /></label>
+          <a class="primary" data-icon="plus" href="pdf.html">PDF aç</a>
+        </div>
+      </div>
+      <div class="docTabs">
+        <button id="recent" aria-pressed="true">Tüm belgeler</button
+        ><button id="archived" aria-pressed="false" data-icon="archive">Arşivlenenler</button>
+        <label class="order" data-icon="sort"
+          ><select id="docSort" aria-label="Dokümanları sırala">
+            <option value="new">Son açılan önce</option>
+            <option value="old">En uzun süredir açılmayan önce</option>
+            <option value="az">A – Z</option>
+            <option value="za">Z – A</option></select
+          ><span data-icon="down"></span
+        ></label>
+      </div>
+      <div id="documentsList"></div>
+      <section id="docsEmpty" hidden>
+        <h2></h2>
+        <p></p>
+      </section>
+    </main>
+    <dialog id="domains" aria-labelledby="domainsTitle">
+      <div class="row">
+        <h2 id="domainsTitle">Web ayarları</h2>
+        <button class="plain" data-icon="close" aria-label="Kapat" data-dismiss></button>
+      </div>
+      <div class="siteTabs" role="group" aria-label="Web ayarları">
+        <button id="dynamicTab" aria-pressed="true" aria-controls="dynamic">Dinamik siteler</button>
+        <button id="exceptionsTab" aria-pressed="false" aria-controls="exceptions">
+          İstisnalar
+        </button>
+      </div>
+      <div id="dynamic">
+        <p>
+          Sayfalar ilk açılışta taranır. Yalnızca listedeki sitelerde yeni ve değişen metinler
+          belirlediğiniz aralıkla kontrol edilir.
+        </p>
+        <form id="domainForm" novalidate>
+          <input
+            id="domain"
+            spellcheck="false"
+            required
+            placeholder="chatgpt.com"
+            aria-label="Alan adı"
+            autocomplete="off"
+          /><label class="interval"
+            ><input
+              type="number"
+              id="seconds"
+              min="2"
+              max="3600"
+              step="1"
+              value="5"
+              required
+              aria-label="Yeni bir site için kontrol aralığı (saniye)"
+            /><span>sn</span></label
+          ><button class="primary" data-icon="plus">Ekle</button>
+        </form>
+        <p class="error" role="alert" id="domainError"></p>
+        <div id="domainList"></div>
+        <small>Tam alan adı kullanın. Süreyi 2–3600 saniye arasında seçin.</small>
+      </div>
+      <div id="exceptions" hidden>
+        <p>
+          Bu adreslerde vurgular ve seçim aracı kapanır. İstisnalar dinamik sitelerden önce gelir.
+        </p>
+        <form id="excludeForm" novalidate>
+          <input
+            id="url"
+            type="url"
+            required
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="4096"
+            placeholder="https://example.com/dashboard"
+            aria-label="Sayfa adresi"
+            aria-describedby="urlError"
+          />
+          <div class="scopeRow">
+            <select id="scope" aria-label="Kapsam">
+              <option value="page">Yalnızca bu sayfa</option>
+              <option value="tree">Bu sayfa ve alt sayfalar</option>
+            </select>
+            <button type="button" class="button" id="stopEdit" hidden>Vazgeç</button>
+            <button class="primary" id="saveRule">Ekle</button>
+          </div>
+        </form>
+        <p id="urlError" class="error" role="alert"></p>
+        <div id="rules" aria-live="polite"></div>
+        <small
+          >Protokol ve alan adı eşleşmelidir. Sondaki eğik çizgi, sorgular ve bölüm bağlantıları yok
+          sayılır. Site geneli için ana adresi ve alt sayfaları seçin.</small
+        >
+      </div>
+    </dialog>
+    <dialog id="unsaved" aria-labelledby="unsavedTitle">
+      <h2 id="unsavedTitle">Değişiklikler kaydedilsin mi?</h2>
+      <p>Kaydetmeden çıkarsanız son düzenlemeniz kaybolur. Kayıtlı hâli korunur.</p>
+      <form method="dialog" class="actions">
+        <button value="continue" class="button">Devam et</button>
+        <button value="discard" class="button destructive">Değişiklikleri at</button>
+        <button value="save" class="primary" autofocus>Kaydet</button>
+      </form>
+    </dialog>
+    <dialog id="compare" aria-labelledby="compareTitle">
+      <div class="row">
+        <h2 id="compareTitle"></h2>
+        <button class="plain" data-icon="close" aria-label="Kapat" data-dismiss></button>
+      </div>
+      <p>Tüm kütüphanedeki eşleşmeler</p>
+      <div id="matches"></div>
+    </dialog>
+    <dialog id="detail" aria-labelledby="term">
+      <form id="edit">
+        <div class="row">
+          <h2 id="cardTitle" hidden></h2>
+          <div id="choices" role="group" aria-label="Grup rengi"></div>
+          <button
+            class="plain"
+            data-icon="close"
+            aria-label="Kapat"
+            type="button"
+            data-dismiss
+          ></button>
+        </div>
+        <div id="manual" hidden>
+          <label for="text">Kelime veya ifade</label>
+          <textarea
+            id="text"
+            rows="2"
+            maxlength="16000"
+            dir="auto"
+            placeholder="Kelime, ifade veya cümle yazın"
+            spellcheck="false"
+          ></textarea>
+        </div>
+        <h2 id="term" dir="auto"></h2>
+        <div class="meta"><span id="source"></span><span id="date"></span></div>
+        <div class="noteTop">
+          <label for="note">Not <span id="optional" hidden>· İsteğe bağlı</span></label>
+        </div>
+        <textarea
+          id="note"
+          spellcheck="false"
+          autocomplete="off"
+          autofocus
+          rows="5"
+          maxlength="32000"
+          placeholder="Not ekle…"
+          dir="auto"
+        ></textarea>
+        <small class="hint">Enter ile kaydet · Shift + Enter ile yeni satır</small>
+        <div class="actions">
+          <button
+            type="button"
+            class="plain destructive"
+            id="remove"
+            data-icon="trash"
+            title="Kartı ve işaretlerini sil"
+            aria-label="Kartı ve işaretlerini sil"
+          ></button>
+          <button type="button" id="next" class="button">Kaydet ve yeni ekle</button>
+          <button type="submit" class="primary" id="save">Kaydet</button>
+        </div>
+        <p role="alert" class="error"></p>
+        <span id="added" role="status"></span>
+      </form>
+    </dialog>
+    <dialog id="transfer" aria-labelledby="backupTitle">
+      <div class="row">
+        <h2 id="backupTitle">Yedekleme</h2>
+        <button class="plain" data-icon="close" aria-label="Kapat" data-dismiss></button>
+      </div>
+      <p>
+        Kayıtlarınız bu Chrome profilinde saklanır. Eklentiyi kaldırmadan veya başka bir bilgisayara
+        geçmeden önce yedek alın.
+      </p>
+      <p>
+        JSON yedeği kartları, notları, kaynak adreslerini ve seçimin çevresindeki kısa metni içerir.
+        PDF dosyaları ve belge düzenlemeleri bu yedeğe dahil değildir. Dosyayı güvenli bir yerde
+        tutun.
+      </p>
+      <div class="actions">
+        <button class="button" id="import" data-icon="upload">Yedekten ekle</button>
+        <button class="primary" id="export" data-icon="download">Yedek indir</button>
+        <input type="file" id="json" accept=".json,application/json" hidden />
+      </div>
+      <p role="alert" class="error"></p>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <div class="row">
+        <h2 id="guideTitle">theJOT! nasıl kullanılır?</h2>
+        <button class="plain" data-icon="close" aria-label="Kapat" data-dismiss></button>
+      </div>
+      <h3>Okurken</h3>
+      <p>
+        Bir kelimeye çift tıklayın veya bir ifade seçin. İsterseniz not yazın. Bir renge tıklayın
+        veya son kullandığınız renkle kaydetmek için Enter’a basın.
+      </p>
+      <h3>Düzenlerken</h3>
+      <p>
+        İşarete tıklayın. Notu değiştirip Enter’a basın veya bir renk seçin. Notu boşaltıp
+        kaydederseniz işaret kalır. Çöp kutusu kartı, notu ve karta bağlı işaretleri siler. Esc
+        değişiklikleri iptal eder. Dışarı tıklarsanız son taslağı sayfayı yenilemeden aynı seçimi
+        açarak geri alabilirsiniz.
+      </p>
+      <h3>Chrome menüsünde</h3>
+      <p>
+        Nota çift tıklayın. Enter veya dışarı tıklama kaydeder, Esc iptal eder. Kaynak modunda
+        yalnızca elle işaretlediğiniz konumlar görünür. Duraklatma bu sekmede sayfa değişene kadar
+        geçerlidir. PDF görünümü bağımsızdır.
+      </p>
+      <h3>Kütüphanede</h3>
+      <p>
+        “Kart ekle” ile kendi ifadelerinizi girin. Bir kartı açarak düzenleyin. Seçmek için sağ
+        üstteki kutuyu kullanın. “Tümünü seç” filtrelere uyan bütün kayıtları kapsar. Aynı düğme tam
+        seçimi kaldırır. Grupla’yı açınca renk başlıklarından grupları daraltabilirsiniz. Kapalı
+        gruplardaki seçimler korunur. Son beş kart işlemini ⌘Z ile geri alın, ⇧⌘Z ile yineleyin.
+        Yazarken kısayollar metni düzenler.
+      </p>
+      <p>
+        ⌘ veya Ctrl ile kartlara tıklayarak seçime ekleyin. Shift ile aralık seçin. Grup kutusu
+        grubu seçer, başlık grubu kapatır. Seçili kartları üst çubuktan renklendirin veya silin.
+      </p>
+      <h3>Tekrarlar</h3>
+      <p>
+        Metin ve dolu notlar tüm kütüphanede ayrı ayrı karşılaştırılır. Yalnızca baştaki ve sondaki
+        boşluklar yok sayılır. Tekrar görünümünde kartın altındaki eşleşme sayısına tıklayarak
+        karşılaştırın.
+      </p>
+      <h3>Web vurguları</h3>
+      <p>
+        Bir ifade çakıştığında önce elle kaydettiğiniz işaret, ardından uzun ifade, eşitlikte
+        soldaki eşleşme gösterilir. Aynı ifadede en yeni kartın rengi kullanılır. Bu vurgular
+        kendiliğinden kart oluşturmaz. Vurguya tıklayarak özgün kartı düzenleyebilirsiniz.
+        Bağlantılarda normal tıklama bağlantıyı açar.
+      </p>
+      <h3>Tema</h3>
+      <p>
+        Üstteki ay veya güneş simgesiyle theJOT! temasını değiştirin. Tercihiniz bu profilde
+        saklanır.
+      </p>
+      <h3>PDF okurken</h3>
+      <p>
+        Açtığınız PDF’ler ve düzenlemeleriniz cihazınızda saklanır. Dokümanlar’dan çevrimdışı
+        açabilir, arşivleyebilir veya silebilirsiniz. Kişisel notlar özgün dosyaya yazılmaz. 1.0
+        etiketi görünen kayıtlar için eski PDF’nin birebir kopyasını bir kez açın. Göz simgesi tüm
+        değişiklikleri gizler ve geri getirir. Yanındaki menüden “Öncekileri gizle”yi seçince
+        yalnızca bu açılışta eklediklerinizi görürsünüz. Metinsiz sayfalarda Türkçe ve İngilizce
+        metinler cihazda tanınır. Sonuçları kontrol edin.
+      </p>
+      <p>
+        Belgeye yazı veya çizim eklemek için üstteki metin ya da kalem aracını seçin. Elle imza için
+        kalemi kullanın. Bu bir sertifikalı dijital imza değildir. Kişisel notlara dönmek için
+        Bitti’ye basın. Formları ve düzenlemeleri dosyaya aktarmak için İndir menüsünden
+        “Değişikliklerle indir”i seçin. Kişisel kart ve notlar dosyaya veya baskıya eklenmez.
+      </p>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="question">
+      <h2 id="question"></h2>
+      <p id="explain"></p>
+      <form method="dialog" class="actions">
+        <button class="button" value="cancel" autofocus>Vazgeç</button
+        ><button class="primary" value="yes" id="yes">Kaldır</button>
+      </form>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

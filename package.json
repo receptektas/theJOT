@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "@fontsource-variable/source-sans-3": "5.3.2",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/tur": "1.0.0",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
+  },
+  "name": "thejot",
+  "private": true,
+  "scripts": {
+    "build": "bash tools/build.sh",
+    "test": "node tests/run.mjs",
+    "package": "python3 tools/package.py",
+    "check": "node tools/check.mjs"
+  },
+  "engines": {
+    "node": ">=24.4"
+  },
+  "version": "1.10.1",
+  "devDependencies": {
+    "playwright": "1.66.1"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

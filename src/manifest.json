@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "151",
+  "name": "theJOT!",
+  "version": "1.10.1",
+  "description": "theJOT! · Web + PDF",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "theJOT!",
+    "default_popup": "menu.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "options_page": "library.html",
+  "permissions": ["unlimitedStorage", "storage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "css": ["marks.css"],
+      "js": ["i18n.js", "common.js", "anchor.js", "auto.js", "reader.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "mime_types_handler": {
+    "application/pdf": { "handler_url": "pdf.html", "can_embed": true }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' blob: data: stream:"
+  }
+}

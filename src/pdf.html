@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>theJOT! · PDF</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" sizes="16x16" href="icons/16.png" />
+    <link rel="icon" sizes="32x32" href="icons/32.png" />
+    <link rel="stylesheet" href="vendor/web/pdf_viewer.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="marks.css" />
+    <link rel="stylesheet" href="pdf.css" />
+    <link type="application/l10n" rel="resource" href="locale/paths.json" />
+    <script defer src="i18n.js"></script>
+    <script src="common.js" defer></script>
+    <script src="store.js" defer></script>
+    <script src="anchor.js" defer></script>
+    <script src="reader.js" defer></script>
+    <script src="pdf.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="info">
+        <button
+          data-icon="menu"
+          id="sidebar"
+          title="Yan panel"
+          aria-controls="rail"
+          aria-expanded="false"
+          disabled
+        ></button>
+        <strong id="name">PDF okuyucu</strong>
+        <button id="saveStatus" hidden aria-live="polite"></button><small id="viewLabel"></small>
+      </div>
+      <nav id="tools" hidden aria-label="PDF araçları">
+        <input id="page" aria-label="Sayfa" value="1" inputmode="numeric" /><span id="total"></span>
+        <i></i><button id="out" data-icon="minus" title="Uzaklaştır"></button>
+        <input
+          id="scale"
+          aria-label="Yakınlaştırma yüzdesi"
+          title="Yakınlaştırma yüzdesi"
+          value="100%"
+          inputmode="decimal"
+        />
+        <button id="in" data-icon="plus" title="Yakınlaştır"></button><i></i>
+        <button id="fit" data-icon="fitPage" title="Sayfaya sığdır"></button>
+        <button id="rotate" data-icon="rotate" title="Sola döndür"></button>
+        <i></i><button data-icon="type" id="type" title="Metin ekle" aria-pressed="false"></button>
+        <button data-icon="pen" id="draw" title="Çiz ve imzala" aria-pressed="false"></button>
+        <i></i><button data-icon="undo" id="undo" title="Geri al" disabled></button>
+        <button data-icon="redo" id="redo" title="Yinele" disabled></button>
+      </nav>
+      <div class="end">
+        <button
+          id="home"
+          class="brand"
+          title="theJOT! · Kütüphaneyi aç"
+          aria-label="Kütüphaneye dön"
+        >
+          <img src="icons/16.png" alt="" />
+        </button>
+        <div id="viewTools" hidden>
+          <button
+            id="visibility"
+            title="Tüm düzenlemeleri gizle"
+            data-icon="eye"
+            aria-pressed="false"
+          ></button>
+          <button
+            id="viewMenu"
+            title="Düzenleme görünümü"
+            aria-controls="views"
+            data-icon="down"
+          ></button>
+        </div>
+        <button id="search" data-icon="search" title="Belgede bul" disabled></button>
+        <button
+          id="download"
+          data-icon="download"
+          title="İndir"
+          aria-controls="copies"
+          disabled
+        ></button>
+        <button id="print" data-icon="printer" title="Yazdır" disabled></button>
+        <button
+          id="more"
+          data-icon="more"
+          title="Diğer seçenekler"
+          aria-controls="options"
+        ></button>
+      </div>
+    </header>
+    <section id="views" class="popup menu" hidden aria-label="Düzenlemelerin görünümü">
+      <button data-view="all" aria-pressed="true">Tümünü göster</button>
+      <button data-view="session" aria-pressed="false">Öncekileri gizle</button>
+      <button data-view="original" aria-pressed="false">Tümünü gizle</button>
+      <small>Yalnızca görünümü değiştirir. Kişisel kartlar PDF’ye eklenmez.</small>
+    </section>
+    <section id="options" class="popup menu" hidden aria-label="Diğer seçenekler">
+      <button id="library" data-icon="library">Kütüphaneyi aç</button>
+      <button id="theme">Tema</button>
+      <div id="documentTools" hidden>
+        <hr />
+        <button id="findMenu" data-icon="search">Belgede bul <kbd>⌘F</kbd></button>
+        <div class="row">
+          <button id="prev" data-icon="left" title="Önceki sayfa"></button
+          ><button id="first">İlk</button><button id="last">Son</button
+          ><button id="next" data-icon="right" title="Sonraki sayfa"></button>
+        </div>
+        <button id="actual">Gerçek boyut <kbd>⌘0</kbd></button>
+        <button id="width">Genişliğe sığdır</button>
+        <button id="whole">Sayfaya sığdır</button>
+        <button id="clockwise" data-icon="rotate">Sağa döndür</button>
+        <button id="spread" data-icon="pages" aria-pressed="false">İki sayfa</button>
+        <button id="single" data-icon="file" aria-pressed="false">Tek tek göster</button>
+        <button id="pan" data-icon="hand" aria-pressed="false">El aracı</button>
+        <button id="present" data-icon="expand">Sunum</button>
+        <hr />
+        <button id="saveMenu" data-icon="download">İndir <kbd>⌘S</kbd></button>
+        <button id="printMenu" data-icon="printer">Yazdır <kbd>⌘P</kbd></button>
+        <button id="properties" data-icon="info">Belge özellikleri</button>
+        <button id="shortcuts" data-icon="help">Kısayollar</button>
+      </div>
+    </section>
+    <section class="popup menu" id="copies" aria-label="PDF indir" hidden>
+      <button id="save" data-icon="download">Değişikliklerle indir</button>
+      <button id="original" data-icon="file">Orijinali indir</button>
+      <button id="drive" data-icon="external">Drive’a kaydet…</button>
+      <small>Kişisel kartların ve notların PDF’ye eklenmez.</small>
+    </section>
+    <section id="finder" role="search" class="popup" hidden>
+      <input id="query" type="search" placeholder="Belgede bul" aria-label="Belgede bul" /><output
+        id="matches"
+        aria-live="polite"
+      ></output>
+      <button id="case" title="Büyük ve küçük harfleri eşleştir" aria-pressed="false">Aa</button>
+      <button id="back" title="Önceki eşleşme" data-icon="left"></button
+      ><button id="forward" title="Sonraki eşleşme" data-icon="right"></button>
+      <button id="closeFind" title="Aramayı kapat" data-icon="close"></button>
+    </section>
+    <aside id="rail" hidden aria-label="Belgede gezin">
+      <div class="row">
+        <button data-icon="pages" id="thumbs" title="Sayfalar" aria-pressed="true"></button>
+        <button data-icon="tree" id="outline" title="İçindekiler" aria-pressed="false"></button>
+        <button data-icon="clip" id="files" title="Ekler" aria-pressed="false"></button>
+        <button data-icon="group" id="layers" title="Katmanlar" aria-pressed="false"></button>
+      </div>
+      <div class="list" id="previews"></div>
+      <div class="list" id="chapters" hidden></div>
+      <div class="list" id="attachments" hidden></div>
+      <div class="list" id="groups" hidden></div>
+    </aside>
+    <section id="editor" class="popup" hidden aria-label="PDF düzenleme">
+      <div id="brushes" class="row">
+        <button data-icon="pen" title="Kalem ve imza" data-tool="pen"></button>
+        <button data-icon="mark" title="Fosforlu kalem" data-tool="highlight"></button>
+        <button data-icon="eraser" title="Silgi" data-tool="erase"></button>
+      </div>
+      <div class="row" id="fonts" hidden>
+        <select id="font" aria-label="Yazı tipi">
+          <option>Helvetica</option>
+          <option>Times</option>
+          <option>Courier</option>
+        </select>
+        <button id="bold" title="Kalın" aria-label="Kalın" aria-pressed="false">B</button>
+        <button id="italic" title="İtalik" aria-label="İtalik" aria-pressed="false">I</button>
+      </div>
+      <div class="row" id="settings">
+        <input type="color" id="colour" aria-label="Renk" value="#172d56" />
+        <input type="range" id="size" aria-label="Boyut" min="1" max="20" value="2" />
+        <output id="sizeLabel" for="size"></output>
+      </div>
+      <span id="eraseHint" hidden>Silmek için işarete tıkla</span>
+      <button id="done">Bitti</button>
+    </section>
+    <dialog id="details" aria-labelledby="detailTitle">
+      <h2 id="detailTitle"></h2>
+      <dl id="fields"></dl>
+      <div class="row">
+        <button id="driveOpen" hidden>Drive’ı aç</button
+        ><button id="okay" class="primary">Kapat</button>
+      </div>
+    </dialog>
+    <dialog id="password">
+      <form>
+        <h2>Parolalı PDF</h2>
+        <label id="passLabel" for="secret">Belge parolası</label>
+        <input type="password" id="secret" autocomplete="off" required />
+        <div class="row">
+          <button type="button" id="abort">Vazgeç</button><button class="primary">Aç</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <div id="progress" role="status" hidden>
+      <span></span><button data-icon="close" title="İptal"></button>
+    </div>
+    <div id="paper" hidden></div>
+    <aside id="identityError" hidden role="alert">
+      Belge doğrulanamadı. Bu PDF’de işaretleme kapalı. Eski kayıtlar kütüphanede korunuyor.
+    </aside>
+    <div id="scroll" role="region" aria-label="PDF belgesi" tabindex="0">
+      <div id="pages" class="pdfViewer"></div>
+    </div>
+    <main id="status">
+      <span class="file-symbol" data-icon="file" aria-hidden="true"></span>
+      <h1 id="statusTitle">PDF açılıyor…</h1>
+      <p id="hint" role="status"></p>
+      <button class="primary" id="choose" hidden>PDF seç</button>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden />
+    </main>
+  </body>
+</html>

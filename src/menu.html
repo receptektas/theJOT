@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>theJOT!</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="menu.css" />
+    <script defer src="i18n.js"></script>
+    <script defer src="common.js"></script>
+    <script defer src="menu.js"></script>
+  </head>
+  <body>
+    <header>
+      <button id="library" class="brand" aria-label="theJOT!’u aç" title="theJOT!’u aç">
+        <img class="day" src="icons/logo-light.svg" alt="theJOT!" /><img
+          class="night"
+          src="icons/logo-dark.svg"
+          alt="theJOT!"
+        />
+      </button>
+      <button id="add" class="primary" aria-expanded="false" aria-controls="form">Kart ekle</button>
+    </header>
+    <form id="form" hidden>
+      <input
+        id="text"
+        placeholder="Kelime veya ifade"
+        aria-label="Kelime veya ifade"
+        maxlength="16000"
+        required
+        autocomplete="off"
+      />
+      <textarea
+        id="note"
+        aria-label="Not"
+        rows="2"
+        placeholder="Not (isteğe bağlı)"
+        maxlength="32000"
+      ></textarea>
+      <div class="line">
+        <div id="palette" role="group" aria-label="Kartın rengi"></div>
+        <button id="cancel" type="button" class="button">Vazgeç</button
+        ><button class="primary" id="save">Kaydet</button>
+      </div>
+    </form>
+    <div id="web">
+      <div class="modeRow">
+        <label for="mode" id="webLabel">Web vurguları</label>
+        <div class="modeSelect">
+          <select id="mode" aria-label="Tüm sitelerde çalışma modu" disabled>
+            <option value="enabled">Etkin</option>
+            <option value="source">Yalnızca kaynak sayfalar</option>
+            <option value="disabled">Devre dışı</option>
+          </select>
+        </div>
+      </div>
+      <div id="site" hidden>
+        <span id="address"></span><button id="pause"></button
+        ><span id="reason" role="status"></span>
+      </div>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <input
+      type="search"
+      id="find"
+      aria-label="Listedeki kartları ara"
+      placeholder="Listedeki kartları ara"
+      hidden
+    />
+    <main id="list"></main>
+  </body>
+</html>

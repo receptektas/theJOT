@@ -1,0 +1,19 @@
+::highlight(cizi-yellow),
+::highlight(cizi-auto-yellow) {
+  background-color: rgba(255, 218, 0, 0.53);
+}
+::highlight(cizi-red),
+::highlight(cizi-auto-red) {
+  background-color: rgba(255, 90, 96, 0.42);
+}
+::highlight(cizi-green),
+::highlight(cizi-auto-green) {
+  background-color: rgba(76, 228, 84, 0.42);
+}
+::highlight(cizi-blue),
+::highlight(cizi-auto-blue) {
+  background-color: rgba(24, 165, 252, 0.43);
+}
+::highlight(cizi-pending) {
+  background-color: rgba(66, 151, 255, 0.3);
+}
