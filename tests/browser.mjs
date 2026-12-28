@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
+import { liveText } from './live-text.mjs';
 
 const unpacked = resolve(process.argv[2] || 'build/chromium');
 const manifest = JSON.parse(await readFile(resolve(unpacked, 'manifest.json'), 'utf8'));
@@ -233,6 +234,7 @@ try {
   assert.equal(await manual.locator('.meaning').textContent(), 'Mark the sampling route.');
   assert.equal(await cards.count(), 3);
   console.log('PASS JSON export and duplicate-safe reimport');
+  await liveText({ page, library, origin, preview, commit, ui });
 } finally {
   await context.close();
   server.close();

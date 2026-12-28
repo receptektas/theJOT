@@ -92,7 +92,8 @@ textarea:focus{background:#f2f4fa}
       reportTimer = setTimeout(() => {
         reportTimer = null;
         if (!menu) return;
-        const ids = new Set([...ranges.values()].map((row) => row.id));
+        const ids = new Set();
+        for (const [r, row] of ranges) if (!invalid(r)) ids.add(row.id);
         for (const id of automatic.ids()) ids.add(id);
         menu.postMessage({ host: location.hostname, phase, paused, ids: [...ids] });
       }, 25);
@@ -137,6 +138,18 @@ textarea:focus{background:#f2f4fa}
       }, 260);
       return indexCache;
     }
+    // A live Range can stay connected and nonempty after an edit inside it.
+    // Snapshot DOM text rather than the normalized quote (e.g. across <br>).
+    const originalText = new WeakMap();
+    function invalid(r) {
+      return (
+        r.collapsed ||
+        !r.startContainer.isConnected ||
+        r.startContainer.nodeType !== Node.TEXT_NODE ||
+        r.endContainer.nodeType !== Node.TEXT_NODE ||
+        r.toString() !== originalText.get(r)
+      );
+    }
     let textChanged = false;
     const watch = new MutationObserver(() => {
       textChanged = true;
@@ -145,17 +158,7 @@ textarea:focus{background:#f2f4fa}
       renderTimer = setTimeout(() => {
         renderTimer = null;
         // Ranges follow harmless insertions. Skip reindexing on unrelated DOM churn.
-        if (
-          ranges.size !== rows.length ||
-          [...ranges.keys()].some(
-            (r) =>
-              r.collapsed ||
-              !r.startContainer.isConnected ||
-              r.startContainer.nodeType !== Node.TEXT_NODE ||
-              r.endContainer.nodeType !== Node.TEXT_NODE,
-          )
-        )
-          paint();
+        if (ranges.size !== rows.length || [...ranges.keys()].some(invalid)) paint();
       }, 210);
     });
     // Focus and note-only updates need fresh records, not a new text index.
@@ -188,7 +191,7 @@ textarea:focus{background:#f2f4fa}
     }
     function paint() {
       textChanged = false;
-      if (hover?.range) cancelHover();
+      if (hover?.range && pdf) cancelHover();
       clearTimeout(renderTimer);
       renderTimer = null;
       const groups = {};
@@ -207,6 +210,7 @@ textarea:focus{background:#f2f4fa}
           const r = idx.restore(part);
           if (!r) continue;
           ranges.set(r, row);
+          if (!pdf) originalText.set(r, r.toString());
           (groups[row.color] ??= new Highlight()).add(r);
         }
       }
@@ -216,6 +220,7 @@ textarea:focus{background:#f2f4fa}
       }
       lookup = ranges.size ? anchor.rangeIndex(ranges.keys()) : null;
       automatic?.setManual(ranges, lookup);
+      checkPreview();
       report();
       if (!pdf && !!rows.length !== observing) {
         observing = !!rows.length;
@@ -649,6 +654,7 @@ textarea:focus{background:#f2f4fa}
               .flatMap((h) => h.ranges)
               .filter((r) => ranges.has(r));
         for (const r of preview || saved?.length ? saved : ranges.keys()) {
+          if (!pdf && invalid(r)) continue;
           const row = ranges.get(r);
           if (match && match.row.text.length <= row.text.length) continue;
           const rect = [...r.getClientRects()].find((b) => contains(b, x, y));
@@ -692,15 +698,49 @@ textarea:focus{background:#f2f4fa}
       host.style.setProperty('left', Math.max(left, Math.min(x, right - w)) + 'px', 'important');
       host.style.setProperty('top', y + 'px', 'important');
     }
-    // Live ranges collapse when a site removes a message. Only listen while the
-    // note is visible, independently of the site's automatic matching interval.
+    // A streaming page may repaint other paragraphs or replace this one
+    // entirely. Keep the same popover only while the pointer still hits its card.
+    function checkPreview() {
+      const item = hover;
+      if (!item?.range || item.frame || pdf) return;
+      item.frame = requestAnimationFrame(() => {
+        if (item !== hover) return;
+        // A replaced source selection needs fresh endpoints before hit testing.
+        if (!item.automatic && textChanged && invalid(item.range)) paint();
+        item.frame = null;
+        const target = document.elementFromPoint(item.x, item.y);
+        if (!target || editable(target) || !host?.isConnected) return cancelHover();
+        if (item.automatic && (item.range.collapsed || !item.range.startContainer.isConnected))
+          automatic.reconnect(target, item.id);
+        const match = hit(item.x, item.y, target, true);
+        if (!match || (match.row?.id ?? match.id) !== item.id) return cancelHover();
+        item.automatic = !match.row;
+        const old = item.rect;
+        if (!track(item, match.range)) return cancelHover();
+        if (
+          old.x !== item.rect.x ||
+          old.y !== item.rect.y ||
+          old.width !== item.rect.width ||
+          old.height !== item.rect.height
+        )
+          placeNote(item, shadow.firstElementChild);
+      });
+    }
+    function track(item, range) {
+      item.range = range;
+      item.lines = [...range.getClientRects()].filter((r) => r.width && r.height);
+      item.rect = item.lines.find((r) => contains(r, item.x, item.y));
+      return item.rect;
+    }
     const guard = new MutationObserver(() => {
+      if (!pdf) return checkPreview();
       const r = hover?.range;
       if (r && (r.collapsed || !r.startContainer.isConnected)) cancelHover();
     });
     function cancelHover() {
       if (!hover) return;
       clearTimeout(hover.timer);
+      if (hover.frame) cancelAnimationFrame(hover.frame);
       hover = null;
       if (shown?.mode === 'preview') {
         guard.disconnect();
@@ -727,10 +767,9 @@ textarea:focus{background:#f2f4fa}
       if (item !== hover || shown) return;
       if (!row.note?.trim() || match.range.collapsed || !match.range.startContainer.isConnected)
         return cancelHover();
-      item.range = match.range;
-      item.lines = [...item.range.getClientRects()].filter((r) => r.width && r.height);
-      item.rect = item.lines.find((r) => contains(r, x, y));
-      if (!item.rect) return cancelHover();
+      item.id = row.id;
+      item.automatic = !match.row;
+      if (!track(item, match.range)) return cancelHover();
       guard.observe(root, { childList: true, subtree: true, characterData: true });
       display('preview', item, el('div', 'box preview', row.note));
     }
@@ -751,8 +790,13 @@ textarea:focus{background:#f2f4fa}
         (hover.lines
           ? contains(hover.rect, x, y) || hover.lines.some((r) => contains(r, x, y))
           : Math.abs(x - hover.x) <= 3 && Math.abs(y - hover.y) <= 3)
-      )
+      ) {
+        if (hover.lines) {
+          hover.x = x;
+          hover.y = y;
+        }
         return;
+      }
       cancelHover();
       const item = (hover = { x, y });
       item.timer = setTimeout(() => previewNote(item), 150);
@@ -902,6 +946,7 @@ textarea:focus{background:#f2f4fa}
       'scroll',
       (e) => {
         if (hidden) return;
+        if (!pdf && shown?.mode === 'preview') return checkPreview();
         cancelHover();
         clearTimeout(editorTimer);
         if (!internal(e)) {

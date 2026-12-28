@@ -42,7 +42,7 @@
     }
     return root;
   }
-  function rangesFor(pieces, trie, savedIndex) {
+  function rangesFor(pieces, trie, savedIndex, allowed) {
     const raw = pieces.map((p) => (p.node ? p.node.data : p.sep)).join('');
     if (!raw.trim()) return [];
     const words = [],
@@ -58,7 +58,8 @@
       if (!node) continue;
       for (let j = i; node; j++) {
         const card = matchingCard(node, raw, offsets[i], offsets[j + 1]);
-        if (card) hits.push({ a: offsets[i], b: offsets[j + 1], card });
+        if (card && (!allowed || allowed.has(card.id)))
+          hits.push({ a: offsets[i], b: offsets[j + 1], card });
         node = node.get(words[j + 1]);
       }
     }
@@ -116,8 +117,7 @@
       rendered = new Map(),
       groups = {},
       deepChanges = new Set(),
-      dirty = new Set(),
-      removed = new Set();
+      dirty = new Set();
     // Keep all matches indexed. On very long pages avoid invalidating thousands
     // of off-screen paint markers on each streamed character. This observes
     // only geometry of existing matches, never page content or new words.
@@ -155,7 +155,7 @@
       if (prior) for (const [color, r] of prior) groups[color].delete(r);
       rendered.delete(root);
     }
-    function scan(root, deep = true) {
+    function scan(root, deep = true, allowed) {
       if (!root.isConnected || root.closest(skip)) {
         clear(root);
         return;
@@ -186,20 +186,39 @@
           size += n.length;
         } else pieces.push({ start: size++, sep: ' ' });
       }
-      clear(root);
-      if (size) {
-        const found = rangesFor(pieces, trie, savedIndex);
-        if (found.length) {
-          rendered.set(root, found);
-          if (found.length > 8)
-            dense.set(found, Cizi.anchor.rangeIndex(found, (entry) => entry[1]).point);
-          if (windowed) nearby.observe(root);
-          else if (rendered.size > 240) {
-            windowed = true;
-            for (const h of Object.values(groups)) h.clear();
-            for (const area of rendered.keys()) nearby.observe(area);
-          } else for (const [color, r] of found) groups[color].add(r);
-        }
+      const found = size ? rangesFor(pieces, trie, savedIndex, allowed) : [];
+      const prior = rendered.get(root);
+      // Appending text after a match often leaves all its offsets untouched.
+      if (
+        allowed &&
+        prior?.length === found.length &&
+        found.every(([, r, card, raw], i) => {
+          const [, old, previous, text] = prior[i];
+          return (
+            card === previous &&
+            raw === text &&
+            old.startContainer === r.startContainer &&
+            old.startOffset === r.startOffset &&
+            old.endContainer === r.endContainer &&
+            old.endOffset === r.endOffset
+          );
+        })
+      )
+        return;
+      // Preserve the intersection state when a paragraph is edited in place.
+      const visible = prior && groups[prior[0][0]].has(prior[0][1]);
+      if (!found.length) clear(root);
+      else {
+        if (prior) for (const [color, r] of prior) groups[color].delete(r);
+        rendered.set(root, found);
+        if (found.length > 8)
+          dense.set(found, Cizi.anchor.rangeIndex(found, (entry) => entry[1]).point);
+        if (!windowed && rendered.size > 240) {
+          windowed = true;
+          for (const h of Object.values(groups)) h.clear();
+          for (const area of rendered.keys()) nearby.observe(area);
+        } else if (windowed && !prior) nearby.observe(root);
+        else if (!windowed || visible) for (const [color, r] of found) groups[color].add(r);
       }
       for (const child of children) scan(child);
     }
@@ -209,14 +228,26 @@
       windowed = false;
       deepChanges.clear();
       dirty.clear();
-      removed.clear();
       rendered.clear();
       for (const h of Object.values(groups)) h.clear();
       if (trie.size && document.body && !document.designMode.match(/^on$/i)) scan(document.body);
       publish();
       notify();
     }
+    // StaticRange offsets do not move with reused text nodes. Repair existing
+    // phrases before the next paint, even on sites without periodic discovery.
+    function repair(root) {
+      const hits = rendered.get(root);
+      if (hits) scan(root, false, new Set(hits.map(([, , card]) => card.id)));
+    }
     function enqueue(records) {
+      if (!chrome.runtime?.id) return stop();
+      const changed = new Set(),
+        removed = new Set();
+      function touch(area) {
+        if (rendered.has(area)) changed.add(area);
+        if (watching && area) dirty.add(area);
+      }
       for (const m of records) {
         // Character data includes comment nodes, which have no closest().
         if (m.target.nodeType !== 1 && m.target.nodeType !== 3) continue;
@@ -225,9 +256,9 @@
         if (m.type === 'attributes') {
           removed.add(el);
           const area = el.closest(block) || document.body;
-          dirty.add(area);
+          touch(area);
           // A leaf changing visibility cannot affect unrelated descendant blocks.
-          if (area === el || el.querySelector(block)) deepChanges.add(area);
+          if (watching && (area === el || el.querySelector(block))) deepChanges.add(area);
           continue;
         }
         if (m.type === 'childList')
@@ -239,33 +270,39 @@
             (n) => !n.matches?.('[data-cizi-ui]'),
           );
           if (!nodes.length) continue;
-          for (const n of m.addedNodes) {
-            if (n.nodeType !== 1 || n.matches(skip)) continue;
-            for (const part of n.matches(block) ? [n] : n.querySelectorAll(block)) {
-              dirty.add(part);
-              deepChanges.add(part);
+          if (watching)
+            for (const n of m.addedNodes) {
+              if (n.nodeType !== 1 || n.matches(skip)) continue;
+              for (const part of n.matches(block) ? [n] : n.querySelectorAll(block)) {
+                dirty.add(part);
+                deepChanges.add(part);
+              }
             }
-          }
           // A block inserted between inline siblings can split a phrase.
           // Appending another paragraph to a feed still skips its parent.
           const boundary = (n) => !n || n.matches?.(block);
           if (nodes.every(boundary) && (boundary(m.previousSibling) || boundary(m.nextSibling)))
             continue;
         }
-        dirty.add(el.closest(block) || document.body);
+        touch(el.closest(block) || document.body);
       }
-    }
-    function flush() {
-      if (!chrome.runtime?.id) {
-        stop();
-        return;
-      }
-      if (!trie?.size || document.hidden || (!dirty.size && !removed.size)) return;
+      const count = rendered.size;
       for (const node of removed) {
+        if (!rendered.size) break;
         if (node.isConnected && !node.closest(skip)) continue;
         clear(node);
         for (const child of node.querySelectorAll(block)) clear(child);
       }
+      for (const area of changed) repair(area);
+      if (changed.size || count !== rendered.size) {
+        publish();
+        notify();
+        if (!rendered.size && !watching) stop();
+      }
+    }
+    function flush() {
+      if (!chrome.runtime?.id) return stop();
+      if (!trie?.size || document.hidden || !dirty.size) return;
       for (const el of dirty) {
         if (!el?.isConnected) continue;
         let parent = el.parentElement;
@@ -274,7 +311,6 @@
       }
       deepChanges.clear();
       dirty.clear();
-      removed.clear();
       publish();
       notify();
     }
@@ -285,10 +321,9 @@
       observer.disconnect();
       deepChanges.clear();
       dirty.clear();
-      removed.clear();
     }
     function clock() {
-      if (hidden || suspended || !watching || document.hidden || !trie?.size) {
+      if (hidden || suspended || document.hidden || !trie?.size || (!watching && !rendered.size)) {
         stop();
         return;
       }
@@ -300,7 +335,7 @@
         attributes: true,
         attributeFilter: ['contenteditable', 'hidden', 'inert', 'aria-hidden', 'role'],
       });
-      timer = setInterval(flush, period * 1000);
+      if (watching) timer = setInterval(flush, period * 1000);
     }
     function sites() {
       const list = siteList,
@@ -319,6 +354,7 @@
       const enabled = Array.isArray(list) && list.includes(domain);
       if (enabled === watching) return;
       watching = enabled;
+      if (!watching) stop();
       if (watching && trie) {
         if (!document.hidden) full();
         else stale = true;
@@ -360,6 +396,11 @@
         // Its dictionary is still valid unless we missed a card update.
         if (stale) update();
         else if (watching && !timer && trie?.size) full();
+        else if (!watching && rendered.size) {
+          for (const root of rendered.keys()) repair(root);
+          publish();
+          notify();
+        }
       }
       clock();
     });
@@ -379,6 +420,19 @@
         sites();
       });
       update();
+    }
+    // Frameworks can replace a whole paragraph beneath a stationary pointer.
+    // Only try the card that was already visible, in the new block under it.
+    function reconnect(target, id) {
+      const area = target.closest(block);
+      if (hidden || !trie?.size || !area || rendered.has(area)) return;
+      scan(area, false, new Set([id]));
+      const hits = rendered.get(area);
+      if (!hits) return;
+      if (windowed) for (const [color, r] of hits) groups[color].add(r);
+      publish();
+      clock();
+      notify();
     }
     function hit(x, y, target, preview) {
       if (hidden) return;
@@ -460,9 +514,10 @@
       if (areas.size) {
         for (const el of areas) scan(el, false);
         publish();
+        clock();
       }
     }
-    return { hit, ids, setHidden, setManual, hasMatches: () => rendered.size > 0 };
+    return { hit, ids, reconnect, setHidden, setManual, hasMatches: () => rendered.size > 0 };
   }
   Cizi.auto = auto;
 })();

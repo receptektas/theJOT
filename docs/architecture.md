@@ -21,7 +21,7 @@ If a passage moves, matching nearby text helps distinguish repeated occurrences.
 
 Explicit selections take priority. Longer phrases win overlapping automatic matches, with document order breaking length ties. Identical phrases use the newest card. The CSS Custom Highlight API paints ranges without wrapping page text. A match references the card ID and fetches the note on demand.
 
-On dense pages, an IntersectionObserver limits painting to nearby blocks. Only configured dynamic sites receive periodic updates. Hidden tabs suspend observation. See [page access and privacy](privacy.md).
+On dense pages, an IntersectionObserver limits painting to nearby blocks. When a page edits text in a matched block, the highlighter rechecks existing matches there. The preview stays open while the pointer is over the same card. Only configured dynamic sites receive periodic updates to discover new matches. Hidden tabs suspend observation. See [page access and privacy](privacy.md).
 
 ## Library and PDF reader
 

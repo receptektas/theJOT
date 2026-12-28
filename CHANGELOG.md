@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.10.2](https://github.com/receptektas/theJOT/releases/tag/v1.10.2) · Live pages
+
+- Clear stale highlights and toolbar matches when a page reuses text for a different question or passage.
+- Keep a note visible while nearby text streams in or the page redraws the same phrase under the pointer.
+
 ## [1.10.1](https://github.com/receptektas/theJOT/releases/tag/v1.10.1) · Initial release
 
 - Highlight text on web pages and see saved phrases on other sites with your original notes.
