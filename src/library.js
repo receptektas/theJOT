@@ -2,8 +2,9 @@
 const { el, colors, icon, swatches, request } = Cizi;
 const $ = (id) => document.getElementById(id);
 const collator = new Intl.Collator('tr-TR', { usage: 'sort', sensitivity: 'base', numeric: true });
-let shortDate, fullDate;
+let shortDate, fullDate, monthDate;
 function dates() {
+  monthDate = new Intl.DateTimeFormat(Jot.locale, { year: 'numeric', month: 'long' });
   shortDate = new Intl.DateTimeFormat(Jot.locale, { day: 'numeric', month: 'short' });
   fullDate = new Intl.DateTimeFormat(Jot.locale, {
     day: 'numeric',
@@ -20,7 +21,7 @@ const sorts = {
   za: (a, b) => collator.compare(b.text, a.text),
 };
 let list = [],
-  filter = 'all',
+  colorFilter = new Set(),
   editing,
   selected,
   noticeTimer,
@@ -33,7 +34,32 @@ let pins = [],
 history.scrollRestoration = 'manual';
 const previous = history.state?.jot;
 let backDepth = previous?.depth;
-let grouped = localStorage.grouped === 'true';
+const groupModes = {
+  none: 'Gruplama yok',
+  color: 'Renk',
+  day: 'Gün',
+  month: 'Ay',
+  year: 'Yıl',
+  source: 'Kaynak',
+};
+function groupPreference(value) {
+  if (Object.hasOwn(groupModes, value)) return value;
+  return value === true || value === 'true' ? 'color' : 'none';
+}
+let grouping = groupPreference(localStorage.grouped);
+let groups = new Map();
+const inColor = (row) => !colorFilter.size || colorFilter.has(row.color);
+const sourcePicker = createSourcePicker({
+  $,
+  fold,
+  collator,
+  apply: repaintTop,
+  eligible() {
+    const q = fold($('search').value.trim());
+    return (row) => inColor(row) && row.matches[mode] && (!q || row.search.includes(q));
+  },
+});
+$('sourceFilter').onclick = () => sourcePicker.open(list);
 $('sort').value = Object.hasOwn(sorts, localStorage.sort) ? localStorage.sort : 'new';
 for (const b of document.querySelectorAll('[data-icon]')) b.prepend(icon(b.dataset.icon));
 for (const b of document.querySelectorAll('[data-dismiss]'))
@@ -165,23 +191,51 @@ for (const [key, label] of Object.entries(modes)) {
   };
   $('repeatMenu').append(b);
 }
-document.addEventListener('click', (e) => {
-  if (!$('repeats').contains(e.target)) $('repeats').open = false;
-});
-$('repeats').onkeydown = (e) => {
-  if (e.key === 'Escape' && $('repeats').open) {
-    e.preventDefault();
-    $('repeats').open = false;
-    $('repeats').querySelector('summary').focus();
-  }
-};
+for (const [value, label] of Object.entries(groupModes)) {
+  const b = el('button');
+  b.dataset.group = value;
+  b.append(el('span', '', Jot.t(label)), icon('check', 16));
+  b.onclick = () => {
+    grouping = value;
+    localStorage.grouped = value;
+    $('groupBy').open = false;
+    repaintTop();
+    $('group').focus({ preventScroll: true });
+  };
+  $('groupMenu').append(b);
+}
+for (const menu of [$('repeats'), $('groupBy')]) {
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target)) menu.open = false;
+  });
+  menu.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+  });
+  menu.onkeydown = (e) => {
+    const trigger = menu.querySelector('summary');
+    if (e.key === 'Escape' && menu.open) {
+      e.preventDefault();
+      menu.open = false;
+      trigger.focus();
+    } else if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      menu.open = true;
+      const buttons = [...menu.querySelectorAll('button')];
+      const i = buttons.indexOf(e.target);
+      const next =
+        i < 0
+          ? buttons.find((b) => b.getAttribute('aria-pressed') === 'true')
+          : buttons[(i + (e.key === 'ArrowUp' ? -1 : 1) + buttons.length) % buttons.length];
+      (next || buttons[0]).focus();
+    }
+  };
+}
 const collapsed = new Set((sessionStorage.jotGroups || '').split(',').filter(Boolean));
 let anchorId;
 function foldLabel() {
-  const heads = $('results').querySelectorAll('.group-title');
-  $('foldAll').hidden = !heads.length;
-  if (!heads.length) return;
-  const expand = [...heads].every((h) => collapsed.has(h.dataset.color));
+  $('foldAll').hidden = !groups.size;
+  if (!groups.size) return;
+  const expand = [...groups.keys()].every((key) => collapsed.has(key));
   const label = Jot.t(expand ? 'Tümünü genişlet' : 'Tümünü daralt');
   const b = $('foldAll');
   b.title = label;
@@ -189,30 +243,24 @@ function foldLabel() {
   b.replaceChildren(icon(expand ? 'unfold' : 'collapse', 16), el('span', '', label));
 }
 $('foldAll').onclick = () => {
-  const blocks = [...$('results').children];
-  const expand = blocks.every((b) => b.classList.contains('folded'));
-  for (const block of blocks) {
-    const color = block.querySelector('.group-title').dataset.color;
-    if (expand) collapsed.delete(color);
-    else collapsed.add(color);
-    block.toggleGroup();
+  const expand = [...groups.keys()].every((key) => collapsed.has(key));
+  for (const key of groups.keys()) {
+    if (expand) collapsed.delete(key);
+    else collapsed.add(key);
   }
-  sessionStorage.jotGroups = [...collapsed].join(',');
+  for (const block of $('results').querySelectorAll('section')) block.toggleGroup();
   foldLabel();
   selectionStatus();
 };
 function groupCounts() {
-  const counts = {},
-    closed = grouped && collapsed.size;
   let n = 0;
-  if (checked.size)
-    for (const r of visible)
-      if (checked.has(r.id)) {
-        counts[r.color] = (counts[r.color] || 0) + 1;
-        if (closed && collapsed.has(r.color)) n++;
-      }
-  for (const h of $('results').querySelectorAll('.group-title')) {
-    const selected = counts[h.dataset.color] || 0;
+  for (const group of groups.values()) {
+    const selected = checked.size
+      ? group.rows.reduce((total, r) => total + Number(checked.has(r.id)), 0)
+      : 0;
+    if (collapsed.has(group.key)) n += selected;
+    const h = group.header;
+    if (!h) continue;
     const groupPick = h.querySelector('.groupPick');
     groupPick.setAttribute(
       'aria-checked',
@@ -220,7 +268,7 @@ function groupCounts() {
     );
     groupPick.title = Jot.t(
       selected === Number(h.dataset.total) ? '{0} grubunun seçimini kaldır' : '{0} grubunu seç',
-      colors[h.dataset.color],
+      group.label,
     );
     groupPick.setAttribute('aria-label', groupPick.title);
     groupPick.firstChild.textContent = Jot.t(
@@ -235,6 +283,7 @@ function groupCounts() {
 function selectionStatus() {
   $('selectAll').disabled = !visible.length;
   const all = checked.size > 0 && checked.size === visible.length;
+  $('selectAll').setAttribute('aria-label', all ? Jot.t('Seçimi kaldır') : Jot.t('Tümünü seç'));
   $('selectAll').setAttribute('aria-checked', all ? 'true' : checked.size ? 'mixed' : 'false');
   $('selectText').textContent = all ? Jot.t('Seçimi kaldır') : Jot.t('Tümünü seç');
   $('selectAll').title = all
@@ -283,9 +332,10 @@ function syncChecks() {
   }
   selectionStatus();
 }
-function selectGroup(color) {
+function selectGroup(key) {
   if (timer) repaintTop();
-  const rows = visible.filter((r) => r.color === color);
+  const rows = groups.get(key)?.rows;
+  if (!rows) return;
   const remove = rows.every((r) => checked.has(r.id));
   for (const { id } of rows)
     if (remove) checked.delete(id);
@@ -406,37 +456,40 @@ const observer = new IntersectionObserver(
   },
   { rootMargin: '260px' },
 );
-function section(rows, color, previous = 0) {
+function section(rows, group, previous = 0) {
   const block = el('section');
-  if (color) {
+  if (group) {
+    const { key, label, color, symbol } = group;
     const h = el('h2', 'group-title');
-    h.dataset.color = color;
+    group.header = h;
+    if (color) h.dataset.color = color;
     h.dataset.total = rows.length;
+    block.groupKey = key;
     const groupPick = el('button', 'groupPick');
     groupPick.setAttribute('role', 'checkbox');
     const box = el('span', 'box');
     box.append(icon('check', 13));
     groupPick.append(el('span', '', Jot.t('Grubu seç')), box);
-    groupPick.onclick = () => selectGroup(color);
+    groupPick.onclick = () => selectGroup(key);
     const button = el('button');
-    button.setAttribute('aria-controls', 'cards-' + color);
+    button.setAttribute('aria-controls', group.gridId);
+    button.title = label;
     button.append(
       icon('down'),
-      el('span', 'dot'),
-      colors[color],
+      color ? el('span', 'dot') : icon(symbol, 17),
+      el('span', 'groupName', label),
       el('small', '', Jot.t('{0} kayıt', rows.length)),
       el('small', 'chosen'),
     );
     const toggle = () => {
-      const open = !collapsed.has(color);
+      const open = !collapsed.has(key);
       button.setAttribute('aria-expanded', open);
       block.classList.toggle('folded', !open);
       if (open && !n) more();
     };
     button.onclick = () => {
-      if (collapsed.has(color)) collapsed.delete(color);
-      else collapsed.add(color);
-      sessionStorage.jotGroups = [...collapsed].join(',');
+      if (collapsed.has(key)) collapsed.delete(key);
+      else collapsed.add(key);
       toggle();
       foldLabel();
       selectionStatus();
@@ -450,7 +503,7 @@ function section(rows, color, previous = 0) {
   let n = 0;
   function more() {
     const fragment = document.createDocumentFragment();
-    const batch = color ? 24 : 50;
+    const batch = group ? 24 : 50;
     // When an edit refreshes the current view, keep already revealed rows in place.
     const end = Math.min(rows.length, n ? n + batch : Math.max(batch, previous));
     while (n < end) fragment.append(card(rows[n++]));
@@ -465,35 +518,111 @@ function section(rows, color, previous = 0) {
     };
     observer.observe(b);
   }
-  if (color) {
-    grid.id = 'cards-' + color;
+  if (group) {
+    grid.id = group.gridId;
     block.toggleGroup();
   } else more();
   return block;
 }
-// A filter preserves the order of a sorted list. Reuse at most one full order
-// per snapshot. When opening on a narrow search, only sort its own results.
+// One pass over the sorted subset preserves order within each group.
+function partition(rows, order) {
+  const buckets = new Map();
+  if (grouping === 'none') return buckets;
+  const byColor = grouping === 'color',
+    bySource = grouping === 'source';
+  for (const row of rows) {
+    const source = bySource ? sourcePicker.group(row) : null;
+    let key = byColor ? row.color : source?.key;
+    if (!byColor && !bySource) {
+      const d = new Date(row.created);
+      const year = d.getFullYear();
+      const month = year * 100 + d.getMonth() + 1;
+      const value =
+        grouping === 'year' ? year : grouping === 'month' ? month : month * 100 + d.getDate();
+      key = grouping + ':' + value;
+    }
+    let group = buckets.get(key);
+    if (!group) {
+      const label = byColor
+        ? colors[key]
+        : bySource
+          ? source.name
+          : grouping === 'year'
+            ? String(new Date(row.created).getFullYear())
+            : (grouping === 'month' ? monthDate : fullDate).format(row.created);
+      group = {
+        key,
+        label,
+        color: byColor && key,
+        symbol: source?.kind || 'calendar',
+        gridId: 'cards-' + buckets.size,
+        rows: [],
+      };
+      buckets.set(key, group);
+    }
+    group.rows.push(row);
+  }
+  const palette = Object.keys(colors);
+  return new Map(
+    [...buckets].sort(([a, x], [b, y]) => {
+      if (byColor) return palette.indexOf(a) - palette.indexOf(b);
+      if (bySource) return (order === 'za' ? -1 : 1) * collator.compare(x.label, y.label);
+      return (order === 'old' ? 1 : -1) * (x.rows[0].created - y.rows[0].created);
+    }),
+  );
+}
+function viewDepth() {
+  const depth = {};
+  for (const section of $('results').querySelectorAll('section'))
+    depth[section.groupKey || 'all'] = section.querySelectorAll('.card').length;
+  return depth;
+}
+// Limit initial creation even when thousands of days have one card each.
+function appendGroups(out, depth) {
+  const ordered = [...groups.values()];
+  let cursor = 0;
+  function next(target) {
+    const end = Math.min(
+      ordered.length,
+      cursor ? cursor + 24 : Math.max(24, Object.keys(depth).length),
+    );
+    while (cursor < end) {
+      const group = ordered[cursor++];
+      target.append(section(group.rows, group, depth[group.key] || 0));
+    }
+    if (cursor === ordered.length) return;
+    const more = el('button', 'button', Jot.t('Daha fazla göster'));
+    target.append(more);
+    more.onclick = () => {
+      observer.unobserve(more);
+      more.remove();
+      next($('results'));
+      groupCounts();
+    };
+    observer.observe(more);
+  }
+  next(out);
+}
 let sorted;
 function paint(keepDepth = false) {
-  const depth = (key) =>
-    backDepth?.[key || 'all'] ??
-    (keepDepth
-      ? $('results').querySelectorAll(
-          key ? 'section:has(.group-title[data-color="' + key + '"]) .card' : '.card',
-        ).length
-      : 0);
+  const depth = backDepth || (keepDepth ? viewDepth() : {});
   const q = fold($('search').value.trim());
   const order = $('sort').value;
   const ordered = sorted?.order === order ? sorted.rows : null;
+  sourcePicker.prepare(list, grouping === 'source');
   const source = ordered || list;
-  const searched = q ? source.filter((r) => r.search.includes(q)) : source;
-  const candidates = filter === 'all' ? searched : searched.filter((r) => r.color === filter);
+  const searched =
+    q || sourcePicker.active
+      ? source.filter((r) => (!q || r.search.includes(q)) && sourcePicker.includes(r))
+      : source;
+  const candidates = colorFilter.size ? searched.filter(inColor) : searched;
   const rows = mode === 'all' && ordered ? searched : searched.filter((r) => r.matches[mode]);
   $('repeats')
     .querySelector('summary')
     .setAttribute('aria-label', mode === 'all' ? Jot.t('Tekrarlar') : Jot.t(modes[mode]));
   $('repeatLabel').textContent = mode === 'all' ? Jot.t('Tekrarlar') : Jot.t(modes[mode]);
   $('repeats').classList.toggle('active', mode !== 'all');
+  $('repeats').querySelector('summary').title = $('repeatLabel').textContent;
   for (const b of $('repeatMenu').children) {
     const key = b.dataset.mode;
     b.setAttribute('aria-pressed', key === mode);
@@ -503,12 +632,11 @@ function paint(keepDepth = false) {
     rows.sort(sorts[order]);
     if (rows.length === list.length) sorted = { order, rows };
   }
-  const groups = { all: rows };
-  for (const key in colors) groups[key] = rows.filter((row) => row.color === key);
-  visible =
-    grouped && filter === 'all'
-      ? Object.keys(colors).flatMap((key) => groups[key])
-      : groups[filter];
+  const counts = { all: rows.length };
+  for (const row of rows) counts[row.color] = (counts[row.color] || 0) + 1;
+  visible = colorFilter.size ? rows.filter(inColor) : rows;
+  groups = partition(visible, order);
+  if (groups.size) visible = [...groups.values()].flatMap((g) => g.rows);
   if (anchorId && !visible.some((row) => row.id === anchorId)) anchorId = null;
   if (checked.size) checked = new Set(visible.filter((r) => checked.has(r.id)).map((r) => r.id));
   const tabs = document.createDocumentFragment();
@@ -516,20 +644,31 @@ function paint(keepDepth = false) {
     const b = el('button');
     b.dataset.color = key;
     if (key !== 'all') b.append(el('span', 'dot'));
-    b.append(label, el('small', '', Jot.number(groups[key].length)));
-    b.setAttribute('aria-pressed', filter === key);
+    b.append(label, el('small', '', Jot.number(counts[key] || 0)));
+    const active = key === 'all' ? !colorFilter.size : colorFilter.has(key);
+    b.setAttribute('aria-pressed', active);
     b.onclick = () => {
-      filter = key;
+      if (key === 'all') colorFilter.clear();
+      else if (!colorFilter.delete(key)) colorFilter.add(key);
       repaintTop();
-      $('filters').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+      $('filters')
+        .querySelector('[data-color="' + key + '"]')
+        .focus({ preventScroll: true });
     };
-    b.title = label + ' · ' + Jot.number(groups[key].length);
+    b.title = label + ' · ' + Jot.number(counts[key] || 0);
     tabs.append(b);
   }
   $('filters').replaceChildren(tabs);
-  const split = grouped;
-  $('group').setAttribute('aria-pressed', split);
-  const active = Boolean(q) || mode !== 'all' || filter !== 'all';
+  const split = grouping !== 'none';
+  $('groupBy').classList.toggle('active', split);
+  $('groupLabel').textContent = split ? Jot.t(groupModes[grouping]) : Jot.t('Grupla');
+  $('group').title = Jot.t('Gruplama · {0}', Jot.t(groupModes[grouping]));
+  $('group').setAttribute('aria-label', $('group').title);
+  for (const b of $('groupMenu').children) {
+    b.setAttribute('aria-pressed', b.dataset.group === grouping);
+    b.firstChild.textContent = Jot.t(groupModes[b.dataset.group]);
+  }
+  const active = Boolean(q) || mode !== 'all' || !!colorFilter.size || sourcePicker.active;
   $('clearFilters').hidden = !active;
   $('count').textContent = Jot.t(active ? '{0} sonuç' : '{0} kayıt', visible.length);
   $('empty').hidden = list.length !== 0;
@@ -537,11 +676,8 @@ function paint(keepDepth = false) {
   observer.disconnect();
   const out = document.createDocumentFragment();
   if (visible.length) {
-    if (split) {
-      for (const key in colors)
-        if ((filter === 'all' || key === filter) && groups[key].length)
-          out.append(section(groups[key], key, depth(key)));
-    } else out.append(section(visible, null, depth()));
+    if (split) appendGroups(out, depth);
+    else out.append(section(visible, null, depth.all));
   }
   $('results').replaceChildren(out);
   foldLabel();
@@ -557,7 +693,8 @@ function repaintTop() {
 function reset() {
   mode = 'all';
   $('search').value = '';
-  filter = 'all';
+  colorFilter.clear();
+  sourcePicker.keys = [];
   repaintTop();
 }
 async function load() {
@@ -574,6 +711,7 @@ async function load() {
       if (!current) closeEditor();
       else if (current.updated !== editing.updated) openDetail(current);
     }
+    sourcePicker.refresh();
     list = indexRows(data);
     sorted = null;
     paintDocs();
@@ -599,11 +737,6 @@ $('search').oninput = () => {
 };
 $('sort').onchange = () => {
   localStorage.sort = $('sort').value;
-  repaintTop();
-};
-$('group').onclick = () => {
-  grouped = !grouped;
-  localStorage.grouped = String(grouped);
   repaintTop();
 };
 document.addEventListener('keydown', (e) => {
@@ -702,7 +835,9 @@ function openDetail(row = null, initialColor) {
     $('term').dataset.color = $('text').dataset.color = key;
     swatches($('choices'), key, choose);
   }
-  choose((originalColor = row?.color || initialColor || (filter === 'all' ? 'yellow' : filter)));
+  choose(
+    (originalColor = row?.color || initialColor || colorFilter.values().next().value || 'yellow'),
+  );
   $('source').parentElement.hidden = !row;
   $('source').replaceChildren();
   if (row) {
@@ -1243,16 +1378,13 @@ function scheduleState() {
 }
 function rememberList() {
   clearTimeout(stateTimer);
-  const depth = {};
-  for (const section of $('results').children)
-    depth[section.querySelector('h2')?.dataset.color || 'all'] =
-      section.querySelectorAll('.card').length;
   const jot = {
-    depth,
+    depth: viewDepth(),
     collapsed: [...collapsed],
-    filter,
+    colors: [...colorFilter],
+    sources: sourcePicker.keys,
     mode,
-    grouped,
+    grouped: grouping,
     sort: $('sort').value,
     query: $('search').value,
     checked: [...checked],
@@ -1278,9 +1410,12 @@ function restoreView(state) {
   timer = null;
   clearTimeout(stateTimer);
   if (state) {
-    filter = state.filter;
+    colorFilter = new Set(
+      (state.colors || [state.filter]).filter((key) => Object.hasOwn(colors, key)),
+    );
+    sourcePicker.keys = state.sources || [];
     mode = state.mode;
-    grouped = state.grouped;
+    grouping = groupPreference(state.grouped);
     checked = new Set(state.checked);
     if (state.collapsed) {
       collapsed.clear();
@@ -1544,6 +1679,7 @@ $('language').onchange = async () => {
 Jot.onChange(() => {
   showLanguage();
   dates();
+  sourcePicker.refresh();
   bulkLabels();
   updateHistory();
   for (const row of list)
@@ -1577,7 +1713,7 @@ Jot.onChange(() => {
   $('toast').hidden = true;
 });
 
-for (const id of ['domains', 'transfer', 'guide', 'compare'])
+for (const id of ['domains', 'transfer', 'guide', 'compare', 'sourceDialog'])
   $(id).onclick = (e) => {
     if (outside(e, $(id))) $(id).close();
   };

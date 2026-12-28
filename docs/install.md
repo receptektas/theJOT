@@ -11,7 +11,7 @@ The extension reads selectable text on sites you allow and can store copies of P
 
 ## First installation
 
-1. Download [theJOT-1.10.2-chromium.zip](https://github.com/receptektas/theJOT/releases/download/v1.10.2/theJOT-1.10.2-chromium.zip) and [SHA256SUMS](https://github.com/receptektas/theJOT/releases/download/v1.10.2/SHA256SUMS). Compare the ZIP’s SHA-256 with its entry. On macOS, run `shasum -a 256 theJOT-1.10.2-chromium.zip`. Stop if the values differ.
+1. Download [theJOT-1.11.0-chromium.zip](https://github.com/receptektas/theJOT/releases/download/v1.11.0/theJOT-1.11.0-chromium.zip) and [SHA256SUMS](https://github.com/receptektas/theJOT/releases/download/v1.11.0/SHA256SUMS). Compare the ZIP’s SHA-256 with its entry. On macOS, run `shasum -a 256 theJOT-1.11.0-chromium.zip`. Stop if the values differ.
 2. Extract the ZIP to a permanent folder. Check that `manifest.json` is directly inside it.
 3. Open the extensions page above. Enable **Developer mode**, click **Load unpacked** and select that folder.
 4. Pin theJOT! to the toolbar and reload any open articles.

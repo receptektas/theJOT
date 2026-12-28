@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.11.0](https://github.com/receptektas/theJOT/releases/tag/v1.11.0) · Library views
+
+- Group cards by day, month, year or source, alongside the existing color groups.
+- Combine multiple colors with sites, URL branches, individual pages, PDFs and manual cards.
+- Preview matching counts before applying a source filter. Keep groups and selections when you return to the library tab.
+
 ## [1.10.2](https://github.com/receptektas/theJOT/releases/tag/v1.10.2) · Live pages
 
 - Clear stale highlights and toolbar matches when a page reuses text for a different question or passage.

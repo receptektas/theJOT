@@ -11,6 +11,7 @@
     <script defer src="i18n.js"></script>
     <script defer src="common.js"></script>
     <script defer src="store.js"></script>
+    <script defer src="sources.js"></script>
     <script defer src="library.js"></script>
   </head>
   <body>
@@ -102,15 +103,12 @@
               <option value="za">Z – A</option></select
             ><span data-icon="down"></span
           ></label>
-          <button
-            id="group"
-            aria-pressed="false"
-            data-icon="group"
-            title="Renge göre grupla"
-            aria-label="Renge göre grupla"
-          >
-            <span>Grupla</span>
-          </button>
+          <details id="groupBy">
+            <summary id="group" data-icon="group">
+              <span id="groupLabel">Grupla</span><span data-icon="down"></span>
+            </summary>
+            <div id="groupMenu" role="group" aria-label="Gruplama"></div>
+          </details>
         </div>
         <div class="history">
           <button
@@ -138,6 +136,15 @@
       </div>
       <div class="controls">
         <div id="filters" role="group" aria-label="Renk filtresi"></div>
+        <button
+          id="sourceFilter"
+          data-icon="globe"
+          aria-haspopup="dialog"
+          aria-controls="sourceDialog"
+        >
+          <span id="sourceLabel">Kaynaklar</span><small id="sourceCount" hidden></small>
+          <span data-icon="down"></span>
+        </button>
         <details id="repeats">
           <summary title="Tekrarlar">
             <svg
@@ -412,6 +419,32 @@
         <span id="added" role="status"></span>
       </form>
     </dialog>
+    <dialog id="sourceDialog" aria-labelledby="sourceTitle" aria-describedby="sourceHint">
+      <div class="row">
+        <h2 id="sourceTitle">Kaynaklar</h2>
+        <button class="plain" data-icon="close" aria-label="Kapat" data-dismiss></button>
+      </div>
+      <p id="sourceHint">
+        Bir site veya klasör seçtiğinizde alt sayfalar da dahil edilir. Tek bir sayfa seçmek için
+        listeyi genişletin.
+      </p>
+      <label class="search" data-icon="search">
+        <input
+          id="sourceQuery"
+          type="search"
+          placeholder="Site, bağlantı veya PDF ara"
+          aria-label="Site, bağlantı veya PDF ara"
+          autocomplete="off"
+          autofocus
+        />
+      </label>
+      <div id="sourceOptions"></div>
+      <div class="row sourceActions">
+        <button id="clearSources" class="button">Temizle</button>
+        <button class="button" data-dismiss>Vazgeç</button>
+        <button id="applySources" class="primary" aria-live="polite"></button>
+      </div>
+    </dialog>
     <dialog id="transfer" aria-labelledby="backupTitle">
       <div class="row">
         <h2 id="backupTitle">Yedekleme</h2>
@@ -458,9 +491,12 @@
       </p>
       <h3>Kütüphanede</h3>
       <p>
-        “Kart ekle” ile kendi ifadelerinizi girin. Bir kartı açarak düzenleyin. Seçmek için sağ
-        üstteki kutuyu kullanın. “Tümünü seç” filtrelere uyan bütün kayıtları kapsar. Aynı düğme tam
-        seçimi kaldırır. Grupla’yı açınca renk başlıklarından grupları daraltabilirsiniz. Kapalı
+        “Kart ekle” ile kendi ifadelerinizi girin. Renkleri birlikte seçebilir, Kaynaklar’dan
+        siteleri, sayfaları, PDF’leri veya manuel kartları filtreleyebilirsiniz. Grupla menüsünden
+        renk, gün, ay, yıl veya kaynak seçin. Tarihler kartın ilk kaydedildiği güne göredir.
+      </p>
+      <p>
+        Kartı açarak düzenleyin. “Tümünü seç” filtrelere uyan tüm kartları kapsar. Kapalı
         gruplardaki seçimler korunur. Son beş kart işlemini ⌘Z ile geri alın, ⇧⌘Z ile yineleyin.
         Yazarken kısayollar metni düzenler.
       </p>

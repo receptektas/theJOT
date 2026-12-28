@@ -612,6 +612,7 @@ dialog p {
 #selectAll[aria-pressed='true'] svg {
   opacity: 1;
 }
+#groupBy,
 #repeats {
   position: relative;
 }
@@ -639,6 +640,7 @@ summary:hover,
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, var(--panel));
 }
+#groupMenu,
 #repeatMenu {
   position: absolute;
   z-index: 3;
@@ -651,6 +653,7 @@ summary:hover,
   border-radius: 12px;
   padding: 5px;
 }
+#groupMenu button,
 #repeatMenu button {
   width: 100%;
   justify-content: space-between;
@@ -663,6 +666,7 @@ summary:hover,
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+#groupMenu button:hover,
 #repeatMenu button:hover {
   background: var(--paper);
 }
@@ -1005,7 +1009,7 @@ body:has(dialog[open], #repeats[open]) #toast {
 .group-title button:hover {
   background: var(--hover);
 }
-.group-title button[aria-expanded='false'] svg {
+.group-title button[aria-expanded='false'] svg:first-child {
   transform: rotate(-90deg);
 }
 .group-title .chosen {
@@ -1402,7 +1406,7 @@ kbd {
   padding-left: 15px;
 }
 .history:before,
-#repeats:before {
+#sourceFilter:before {
   content: '';
   position: absolute;
   left: 0;
@@ -1466,22 +1470,20 @@ summary,
   color: var(--ink);
 }
 #filters button[aria-pressed='true'],
-#group[aria-pressed='true'],
+#groupBy.active #group,
 #repeats.active summary {
   background: var(--panel);
   color: var(--ink);
   box-shadow: 0 0 0 1px var(--border);
   font-weight: 675;
 }
-#group[aria-pressed='true'] svg {
+#groupBy.active #group svg {
   color: var(--action);
 }
 #filters [aria-pressed='true'] small {
   color: inherit;
 }
-#repeats {
-  padding-left: 10px;
-}
+
 #repeats summary {
   gap: 7px;
 }
@@ -1698,7 +1700,7 @@ summary,
     column-gap: 6px;
   }
   #filters {
-    gap: 1px;
+    gap: 4px;
   }
   #filters button {
     padding-inline: 8px;
@@ -1739,7 +1741,7 @@ summary,
     font-size: 13px;
   }
   #repeats {
-    padding-left: 6px;
+    padding-left: 0;
   }
   #repeats summary {
     padding: 0 6px;
@@ -1767,16 +1769,12 @@ summary,
     display: block;
   }
   #filters {
-    gap: 2px;
-  }
-  .controls #filters small,
-  .controls.selecting #filters small {
-    display: none;
+    gap: 4px;
   }
   .views {
     gap: 2px;
   }
-  #group span {
+  #group #groupLabel {
     display: none;
   }
   .history {
@@ -1819,14 +1817,14 @@ summary,
   .views {
     gap: 8px;
   }
-  #group span {
+  #group #groupLabel {
     display: block;
   }
   .history {
     justify-content: flex-end;
   }
   .history:before,
-  #repeats:before {
+  #sourceFilter:before {
     display: none;
   }
   .controls {
@@ -1914,7 +1912,7 @@ summary,
   #picked .colorLabel,
   .groupPick span:first-child,
   .group-title .chosen,
-  #group span {
+  #group #groupLabel {
     display: none;
   }
   #picked #bulkDelete {
@@ -1989,7 +1987,7 @@ summary,
     width: 25px;
   }
   .controls #filters {
-    gap: 0;
+    gap: 3px;
   }
   .controls #filters button {
     gap: 3px;
@@ -2028,7 +2026,7 @@ summary,
 #selectAll {
   flex-direction: row-reverse;
 }
-#group[aria-pressed='true'] {
+#groupBy.active #group {
   background: color-mix(in srgb, var(--action) 8%, var(--panel));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--action) 25%, var(--border));
 }
@@ -2107,7 +2105,7 @@ summary,
 }
 @media (max-width: 410px) {
   .controls #filters {
-    gap: 0;
+    gap: 3px;
   }
   .controls #repeatLabel {
     display: none;
@@ -2132,5 +2130,407 @@ summary,
   .selection #foldAll {
     padding-inline: 4px;
     min-width: 26px;
+  }
+}
+
+/* The grouping control changes layout. Sources and colors narrow the result set. */
+#groupBy {
+  z-index: 4;
+}
+#groupMenu {
+  width: 188px;
+  max-height: min(335px, 61vh);
+  overflow: auto;
+}
+#groupMenu button {
+  min-height: 38px;
+}
+#groupMenu button[aria-pressed='false'] svg {
+  visibility: hidden;
+}
+#groupMenu [aria-pressed='true'] {
+  background: var(--hover);
+  font-weight: 700;
+}
+#groupMenu :is([data-group='day'], [data-group='source']) {
+  position: relative;
+  margin-top: 5px;
+}
+#groupMenu :is([data-group='day'], [data-group='source']):before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 16px;
+  right: 16px;
+  border-top: 1px solid var(--border);
+}
+#groupBy[open] #group,
+#sourceFilter:hover {
+  background: var(--hover);
+}
+#sourceFilter {
+  position: relative;
+  font-weight: 570;
+  font-size: 15px;
+  min-height: 34px;
+  padding: 0 9px;
+  gap: 6px;
+  border-radius: 7px;
+  color: var(--secondary);
+  margin-left: 10px;
+}
+#sourceFilter:before {
+  left: -10px;
+}
+#sourceFilter svg {
+  color: var(--muted);
+}
+#sourceFilter span[data-icon] {
+  display: flex;
+}
+#sourceFilter span svg {
+  width: 15px;
+}
+#sourceFilter.active {
+  background: color-mix(in srgb, var(--action) 8%, var(--panel));
+  box-shadow: 0 0 0 1px var(--focus);
+  color: var(--ink);
+}
+#sourceCount {
+  font-weight: 710;
+  background: var(--action);
+  color: var(--on-action);
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+#filters button[aria-pressed='true']:not([data-color='all']) {
+  background: color-mix(in srgb, var(--color) 10%, var(--panel));
+}
+#filters [aria-pressed='true'] .dot {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin-inline: -1.5px;
+}
+#filters [aria-pressed='true'] .dot:before {
+  content: '';
+  width: 6px;
+  height: 3px;
+  border: solid #151a32;
+  border-width: 0 0 1.6px 1.6px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.groupName {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.group-title small,
+.groupPick {
+  flex: none;
+  white-space: nowrap;
+}
+.group-title [aria-expanded] svg:nth-child(2) {
+  color: var(--muted);
+}
+#sourceDialog {
+  width: min(510px, 94vw);
+  padding: 20px 22px 14px;
+  border-radius: 16px;
+}
+#sourceDialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+}
+#sourceDialog h2 {
+  font-size: 22px;
+}
+#sourceDialog p {
+  margin: 3px 0 14px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#sourceDialog .search {
+  width: 100%;
+  flex: none;
+  background: var(--paper);
+  font-size: 16px;
+  border-radius: 9px;
+}
+#sourceOptions {
+  overflow: auto;
+  overscroll-behavior: contain;
+  height: min(440px, 54dvh);
+  min-height: 90px;
+  margin: 10px -6px 0;
+  padding: 0 6px 10px;
+  scroll-padding: 6px;
+}
+#sourceOptions h3 {
+  margin: 11px 0 4px 4px;
+  font: 680 14px var(--body);
+  color: var(--muted);
+}
+#sourceOptions p {
+  text-align: center;
+  margin: 30px 0;
+}
+.sourceRow,
+.sourceRow label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+}
+.sourceRow {
+  padding: 0 4px 0 calc(7px + var(--level) * 17px);
+  border-radius: 8px;
+  margin-bottom: 2px;
+}
+.sourceRow:has(input:checked) {
+  background: color-mix(in srgb, var(--action) 7%, var(--panel));
+}
+.sourceRow:hover {
+  background: var(--hover);
+}
+.sourceRow label {
+  flex: 1;
+  min-height: 43px;
+  cursor: pointer;
+  padding-block: 7px;
+  font-size: 16px;
+}
+.sourceRow input {
+  width: 16px;
+  height: 16px;
+  margin: 0 3px 0 0;
+  flex: none;
+  cursor: pointer;
+  accent-color: var(--action);
+}
+.sourceRow svg,
+.sourceRow small {
+  color: var(--muted);
+}
+.sourceName {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.sourceName b,
+.sourceName small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sourceName b {
+  font-weight: 580;
+}
+.sourceTotal {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.sourceRow:not(:has(button)) .sourceTotal {
+  margin-right: 43px;
+}
+.sourceRow button {
+  min-width: 34px;
+  min-height: 34px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.sourceRow button:hover {
+  background: var(--border);
+}
+.sourceRow button[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.sourceActions {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+#clearSources {
+  color: var(--muted);
+  margin-right: auto;
+}
+
+@media (max-width: 1260px) {
+  #sourceFilter {
+    padding: 0 6px;
+    margin-left: 5px;
+  }
+  #sourceFilter:before {
+    left: -6px;
+  }
+  #repeats summary {
+    padding: 0 6px;
+  }
+}
+@media (min-width: 746px) and (max-width: 1110px) {
+  .controls #sourceLabel,
+  .controls #repeats.active #repeatLabel,
+  .controls.selecting #repeatLabel,
+  #repeatLabel {
+    display: none;
+  }
+}
+@media (max-width: 745px) {
+  #sourceFilter {
+    margin: 0;
+  }
+  #repeatMenu {
+    left: 0;
+    right: auto;
+  }
+}
+@media (max-width: 640px) {
+  .controls #repeats.active #repeatLabel,
+  .controls #repeatLabel,
+  .controls.selecting #repeatLabel {
+    display: none;
+  }
+  #groupMenu {
+    right: auto;
+    left: -82px;
+  }
+  #repeatMenu {
+    left: -70px;
+  }
+}
+@media (max-width: 490px) {
+  #sourceLabel {
+    display: none;
+  }
+  .controls {
+    column-gap: 4px;
+  }
+  .controls #sourceFilter,
+  .controls #repeats summary {
+    padding: 0 4px;
+    gap: 4px;
+  }
+  .controls #sourceFilter span[data-icon],
+  .controls #repeats summary span[data-icon] {
+    display: none;
+  }
+  #sourceFilter {
+    min-width: 33px;
+  }
+  #repeats summary {
+    min-width: 32px;
+    justify-content: center;
+  }
+  #repeatMenu {
+    left: -37px;
+  }
+  #sourceDialog {
+    padding: 14px;
+  }
+  #sourceDialog .sourceActions {
+    gap: 4px;
+  }
+  .sourceActions button {
+    padding-inline: 8px;
+  }
+  .sourceRow {
+    gap: 3px;
+    padding-left: calc(3px + var(--level) * 10px);
+  }
+  .sourceRow label {
+    gap: 6px;
+  }
+  .sourceRow:not(:has(button)) .sourceTotal {
+    margin-right: 37px;
+  }
+}
+
+@media (min-width: 1111px) {
+  .controls.selecting #filters {
+    gap: 5px;
+  }
+}
+@media (min-width: 1111px) and (max-width: 1530px) {
+  .controls.selecting #sourceLabel,
+  .controls.selecting #repeatLabel {
+    display: none;
+  }
+}
+@media (min-width: 1111px) and (max-width: 1310px) {
+  .controls.selecting #picked .colorLabel {
+    display: none;
+  }
+  .controls.selecting #sourceFilter span[data-icon],
+  .controls.selecting #repeats summary span[data-icon] {
+    display: none;
+  }
+  .controls.selecting #sourceFilter {
+    margin-left: 5px;
+  }
+}
+@media (min-width: 746px) and (max-width: 805px) {
+  .controls #filters button {
+    padding-inline: 4px;
+  }
+  #sourceFilter span[data-icon],
+  #repeats summary span[data-icon] {
+    display: none;
+  }
+}
+@media (max-width: 455px) {
+  #filters .dot {
+    width: 10px;
+    height: 10px;
+  }
+  #filters [aria-pressed='true'] .dot {
+    margin-inline: -2px;
+  }
+}
+@media (max-width: 410px) {
+  .controls .selection #selectText {
+    display: none;
+  }
+  .controls .selection #selectAll {
+    min-width: 30px;
+  }
+  .controls #filters button {
+    padding-inline: 2px;
+  }
+  .controls #filters {
+    gap: 3px;
+  }
+  .controls #picked #selectedCount {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1111px) and (max-width: 1550px) {
+  #picked #linked {
+    display: none;
+  }
+}
+@media (max-width: 970px) {
+  .controls #filters small,
+  .controls.selecting #filters small {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  #group span[data-icon] {
+    display: none;
+  }
+  #group {
+    padding-inline: 6px;
+  }
+  .toolbar {
+    column-gap: 4px;
+  }
+  #add {
+    gap: 4px;
+    padding-inline: 7px;
+    font-size: 14px;
   }
 }

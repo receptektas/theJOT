@@ -32,7 +32,7 @@ On Linux, use `npx playwright install --with-deps chromium`. To use an existing 
 
 ## Package a release
 
-`npm run package` rebuilds the extension and verifies every entry in `build/theJOT-1.10.2-chromium.zip`. Use the same toolchain to reproduce the ZIP. Compression library versions can affect the digest.
+`npm run package` rebuilds the extension and verifies every entry in `build/theJOT-1.11.0-chromium.zip`. Use the same toolchain to reproduce the ZIP. Compression library versions can affect the digest.
 
 Keep the manifest, package and lockfile versions aligned. When updating dependencies, review [third-party notices](../THIRD_PARTY_NOTICES.md) and [PDF.js patches](../tools/build-worker.mjs). Check exported Turkish text and test the packaged assets offline.
 

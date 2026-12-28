@@ -62,6 +62,7 @@
     help: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2.2m0 3v.1',
     external: 'M14 4h6v6M20 4l-9 9M10 5H5v14h14v-5',
     fit: 'M3 5v14M21 5v14M6 12h12m-3-3 3 3-3 3M9 9l-3 3 3 3',
+    calendar: 'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2m-8 3h2',
     group: 'm2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
     rotate: 'M20 10a8 8 0 1 0-.5 6M20 4v6h-6',
     folder: 'M3 6h6l2 2h10v12H3zM3 11h18',
@@ -201,6 +202,7 @@
   globalThis.Cizi = {
     webMode,
     ruleURL,
+    pagePath,
     excluded,
     watchTheme,
     colors,

@@ -4,7 +4,7 @@
 
 ## Install temporarily without Xcode
 
-1. Download the [Safari development ZIP](https://github.com/receptektas/theJOT/releases/download/v1.10.2/theJOT-1.10.2-safari-development.zip). Run `shasum -a 256 theJOT-1.10.2-safari-development.zip` and compare the result with [SHA256SUMS](https://github.com/receptektas/theJOT/releases/download/v1.10.2/SHA256SUMS). Extract the ZIP only if they match.
+1. Download the [Safari development ZIP](https://github.com/receptektas/theJOT/releases/download/v1.11.0/theJOT-1.11.0-safari-development.zip). Run `shasum -a 256 theJOT-1.11.0-safari-development.zip` and compare the result with [SHA256SUMS](https://github.com/receptektas/theJOT/releases/download/v1.11.0/SHA256SUMS). Extract the ZIP only if they match.
 2. Open **Safari → Settings → Developer**. If needed, enable developer features in **Advanced**.
 3. Choose **Add Temporary Extension…** and select **theJOT-Safari → Temporary Extension**, the folder containing `manifest.json`. You can leave the app closed.
 4. Under **Settings → Extensions → Temporary**, allow theJOT! on a test site and reload it.

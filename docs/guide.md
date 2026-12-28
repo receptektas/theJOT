@@ -37,10 +37,15 @@ Click the toolbar icon, then choose **theJOT!** to open the library. In **Cards*
 ![A search for “set off” with its source and saved meanings](media/result.png)
 
 - Click a phrase to **edit** the card. Only manual cards let you rewrite the phrase itself. Press **Enter** to save or **Shift+Enter** for a new line in the editor.
-- **Group** by color or filter to one color. Sort alphabetically or by the original save date.
+- **Colors** work together. Select red and yellow to see either color. Click a color again to remove it, or choose **All** to clear the color filter.
+- **Group** by color, day, month, year or source. Date groups use your local calendar and each card’s original save time. Sort within groups by date or alphabetically. Choose **No grouping** to return to a single list.
+- **Sources** lets you combine websites, specific pages, PDFs and manual cards. Expand a site to select a folder and all its subpages, or expand the folder to pick individual pages. For example, selecting the folder `/course` includes `/course/lesson-1` and leaves out `/courses`. The result count reflects your other filters. Choose **Clear** then **All sources** to remove just this filter.
+- **Group → Source** gives each site, PDF and manual collection its own heading. If you select specific pages or folders under **Sources**, each chosen scope gets its own group.
 - **Duplicates** finds matching phrases or nonempty notes. You decide which to keep.
 - **Select** with checkboxes or Cmd/Ctrl-click. Shift-click extends the selection. **Select all** includes every filtered result, even in collapsed groups. Check the count before recoloring or deleting.
 - **Undo** or **redo** up to five card actions. A bulk edit counts as one action. A new change clears redo.
+
+![Yellow and red cards from a course folder and a PDF, with three matching results](media/source-filter.png)
 
 ## Read a document
 

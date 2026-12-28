@@ -11,13 +11,13 @@
 
 Search your notes to jump back to the exact page of a saved PDF, even offline. No account or subscription required.
 
-**[Download for Chrome & Brave](https://github.com/receptektas/theJOT/releases/download/v1.10.2/theJOT-1.10.2-chromium.zip)** · [Installation guide](docs/install.md) · [Safari for macOS (experimental)](docs/safari.md)
+**[Download for Chrome & Brave](https://github.com/receptektas/theJOT/releases/download/v1.11.0/theJOT-1.11.0-chromium.zip)** · [Installation guide](docs/install.md) · [Safari for macOS (experimental)](docs/safari.md)
 
 ## Watch the demo
 
 https://github.com/user-attachments/assets/43374b55-ea48-4512-9563-5230c93b878d
 
-[Download MP4 · 90 seconds](https://github.com/receptektas/theJOT/releases/download/v1.10.2/theJOT.mp4) · [Transcript](docs/transcript.md) · [Try it on this page](#try-it-right-here) · [Sample documents](docs/examples.md)
+[Download MP4 · 90 seconds](https://github.com/receptektas/theJOT/releases/download/v1.11.0/theJOT.mp4) · [Transcript](docs/transcript.md) · [Try it on this page](#try-it-right-here) · [Sample documents](docs/examples.md)
 
 ## Learn vocabulary while you browse
 
@@ -90,7 +90,7 @@ The card has no website attached. Later, when you come across **follow up** in a
 
 Your first four cards fit in one row. A semester later, you have 240. How do you pull out just the questions you marked for tomorrow’s class?
 
-Choose red and sort by **Newest first**. For language practice, switch to yellow and sort **A–Z**. Or choose **Group** to see all four colors together. You decide what each color means.
+If you use red for questions and yellow for definitions, select both colors. In **Sources**, pick your course site and the lecture PDF. Choose **Group → Day** to review each class together, or **Group → Source** to compare your notes from the two readings.
 
 ![The dark theme with a library of 240 example cards from language study, reading and meetings](docs/media/review-cards.png)
 
@@ -110,7 +110,7 @@ Search by a word from a note, a document title or a website. **Duplicates** help
 
 | Desktop browser | Installation | PDF notes |
 | --- | --- | --- |
-| Chrome 151+ | [Chromium ZIP](https://github.com/receptektas/theJOT/releases/download/v1.10.2/theJOT-1.10.2-chromium.zip) | Open a PDF link or choose **Open PDF**. |
+| Chrome 151+ | [Chromium ZIP](https://github.com/receptektas/theJOT/releases/download/v1.11.0/theJOT-1.11.0-chromium.zip) | Open a PDF link or choose **Open PDF**. |
 | Brave on Chromium 151+ | Same ZIP as Chrome | Download the file and use **Open PDF** in the library. |
 | Safari on macOS | [Experimental build](docs/safari.md) | Use **Open PDF** with sample files. Installation is temporary. |
 
